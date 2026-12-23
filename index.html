@@ -296,6 +296,8 @@ let cloud=null,cloudUser=null,cloudLoading=false,cloudApplying=false,syncTimer=n
 const save=()=>{try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}if(cloud&&cloudUser&&!cloudApplying)queueCloudSync()};
 const V={tab:'today',gt:'s',mo:0,sel:TD};
 function authDefaults(){return{step:'email',email:'',otp:['','','','','',''],pw:'',pw2:'',busy:false,err:'',info:'',cooldown:0}}
+function localOwner(){try{return localStorage.getItem('keel.owner')||''}catch(e){return ''}}
+function setLocalOwner(id){try{if(id)localStorage.setItem('keel.owner',id);else localStorage.removeItem('keel.owner')}catch(e){}}
 V.auth=authDefaults();
 const STONES='<rect x="3" y="15" width="18" height="6" rx="3" fill="var(--ink)"/><rect x="6" y="9" width="12" height="5" rx="2.5" fill="var(--tl)"/><rect x="9" y="3.5" width="6" height="4.5" rx="2.25" fill="var(--ac)"/>';
 const topbar=()=>`<div class="top top-sm"><div class="brand"><div class="logo rz"><svg width="22" height="22" viewBox="0 0 24 24">${STONES}</svg></div>Stacked Stone</div><div style="display:flex;align-items:center;gap:6px"><span class="dt">${fmt(TD,{weekday:'short',month:'short',day:'numeric'})}</span><button class="sun" data-a="tab" data-t="set" aria-label="Settings"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div></div>`;
@@ -636,8 +638,9 @@ async function authCancel(){
   clearInterval(authTimer);authTimer=null;
   try{await cloud.auth.signOut({scope:'local'})}catch(e){}
   cloudUser=null;
-  if(S.user){S.user=null;try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}}
-  authReset();applyTheme();render();
+  try{localStorage.removeItem('keel.v2')}catch(e){}
+  setLocalOwner('');
+  S=seed();S.user=null;authReset();applyTheme();render();
 }
 async function handleSession(session){
   if(!cloud||!session||!session.user)return;
@@ -650,20 +653,36 @@ async function handleSession(session){
     cloudUser=u;
     const {data,error}=await cloud.from('user_state').select('state').eq('user_id',u.id).maybeSingle();
     cloudApplying=true;
-    if(!error&&data&&data.state&&typeof data.state==='object'){
+    if(error){
+      cloudApplying=false;cloudUser=null;
+      if(S.user){S.user=null;try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}}
+      V.auth.busy=false;V.auth.err='Could not load your cloud data. Check your connection and try again.';V.an=1;
+      applyTheme();render();
+      console.warn('Cloud load failed',error);
+      return;
+    }
+    if(data&&data.state&&typeof data.state==='object'){
       S=data.state;S.v=1;S.user=user;
       if(!S.since)S.since=TD;
       if(!S.set)S.set={mode:'system',pal:'sage'};
       if(!S.fired)S.fired={};
       try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}
     }else{
+      const owner=localOwner();
+      if(owner&&owner!==u.id){S=seed();S.user=null;}
       S.user=user;
       try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}
     }
+    setLocalOwner(u.id);
     cloudApplying=false;
     applyTheme();render();
-    if(error||!data||!data.state){if(error)console.warn('Cloud load failed',error);await pushCloud()}
-  }catch(e){cloudApplying=false;cloudUser=u;S.user=user;applyTheme();render();console.warn('Cloud sync unavailable',e)}
+    if(!data||!data.state)await pushCloud();
+  }catch(e){
+    cloudApplying=false;cloudUser=null;
+    if(S.user){S.user=null;try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(err){}}
+    V.auth.busy=false;V.auth.err='Could not load your cloud data. Check your connection and try again.';V.an=1;
+    applyTheme();render();console.warn('Cloud sync unavailable',e);
+  }
   finally{cloudLoading=false}
 }
 async function pushCloud(){
@@ -687,6 +706,7 @@ async function signOutCloud(){
   try{await cloud.auth.signOut()}catch(e){}
   cloudUser=null;
   try{localStorage.removeItem('keel.v2')}catch(e){}
+  setLocalOwner('');
   S=seed();S.user=null;V.tab='today';authReset();applyTheme();render();
 }
 async function deleteAccount(){
@@ -701,6 +721,7 @@ async function deleteAccount(){
     }catch(e){note(esc(e.message||'Account deletion failed'),1);return}
   }
   try{localStorage.removeItem('keel.v2')}catch(e){}
+  setLocalOwner('');
   location.reload();
 }
 window.addEventListener('pagehide',()=>{if(cloud&&cloudUser&&syncTimer){clearTimeout(syncTimer);syncTimer=null;pushCloud()}});

@@ -17,9 +17,10 @@ Repository: https://github.com/akshpethani1728/stacked-stone-habits
 - `api/config.js` returns the public Supabase URL and anon key from Vercel environment variables.
 - `api/delete-account.js` verifies the caller's Supabase session and deletes their auth user with the server-only service role key. The `user_state` row is removed by cascade.
 - `supabase/schema.sql` creates `public.user_state`, row-level security policies, an `updated_at` trigger, and grants for `authenticated`/`service_role`.
-- Each signed-in user has one `user_state` row containing the app's JSON state. The browser keeps `keel.v2` in localStorage as an offline cache.
-- On sign-in, the app loads the cloud state if it exists; otherwise it uploads the current local state.
-- Changes save locally immediately and sync to Supabase after a 700 ms debounce.
+- Each signed-in user has one `user_state` row containing the app's JSON state: routines, quick tasks, goals/milestones, settings, streaks, reminder flags, and quote index. `user_id`, `state jsonb`, and `updated_at` are sufficient; no extra category columns are needed.
+- On sign-in, the app loads the cloud state if it exists; otherwise it uploads the current local state. This means signing in with the same email on another device restores the same data.
+- A local owner key prevents one account's cached state from being uploaded to a different account on a shared browser.
+- Changes save locally immediately and sync to Supabase after a 700 ms debounce. If two devices edit offline, the last write wins.
 - Signing out clears local state. The cloud row remains until the account is deleted.
 
 ## Files
