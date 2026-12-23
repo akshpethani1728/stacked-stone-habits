@@ -50,9 +50,11 @@ Daily discipline app built as a single-file mobile-first frontend with Supabase 
    - In Google Cloud Console, create an OAuth 2.0 Client ID for a Web application.
    - Add `https://<PROJECT_REF>.supabase.co/auth/v1/callback` as an authorized redirect URI.
    - In Supabase **Authentication > Providers > Google**, enable Google and paste the Client ID and Client Secret.
+   - If the Google OAuth consent screen is in Testing mode, add your Google account under Test users.
 5. In Supabase **Authentication > URL Configuration**:
    - Set **Site URL** to your deployed URL, for example `https://stacked-stone.vercel.app`.
    - Add redirect URLs for `https://stacked-stone.vercel.app/**` and, for local development, `http://localhost:3000/**`.
+   - If you use Vercel preview deployments, add those preview origins as redirect URLs too.
 
 ## 2. Deploy the frontend on Vercel
 
