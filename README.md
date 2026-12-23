@@ -2,12 +2,14 @@
 
 Daily discipline app built as a single-file mobile-first frontend with Supabase Auth/database and Vercel deployment.
 
+Repository: https://github.com/akshpethani1728/stacked-stone-habits
+
 ## Current status
 
 - Phase 1 is complete: fresh day-1 state, no demo history, since-aware progress, real Google sign-in hook, cloud sync, and account deletion.
 - Phase 2 and Phase 3 features are not started.
 - The app runs in local preview mode without Supabase. When Supabase env vars are configured, it switches to real Google OAuth and cloud sync automatically.
-- Cloud deployment still needs account authentication for GitHub, Supabase, and Vercel.
+- GitHub is ready. Vercel deployment is manual. Supabase project creation is waiting on account authentication.
 
 ## Architecture
 
@@ -30,7 +32,10 @@ Daily discipline app built as a single-file mobile-first frontend with Supabase 
 │   ├── config.js
 │   └── delete-account.js
 ├── supabase/
-│   └── schema.sql
+│   ├── config.toml
+│   ├── schema.sql
+│   └── migrations/
+│       └── 20261223000000_user_state.sql
 ├── .env.example
 ├── .gitignore
 ├── package.json
@@ -41,7 +46,7 @@ Daily discipline app built as a single-file mobile-first frontend with Supabase 
 ## 1. Create and configure Supabase
 
 1. Create a project at https://supabase.com/dashboard.
-2. Open **SQL Editor** and run `supabase/schema.sql`.
+2. Apply the schema. Either open **SQL Editor** and run `supabase/schema.sql`, or run `supabase db push` after linking the project.
 3. Open **Project Settings > API** and copy:
    - Project URL -> `SUPABASE_URL`
    - `anon` public key -> `SUPABASE_ANON_KEY`
@@ -60,18 +65,8 @@ Daily discipline app built as a single-file mobile-first frontend with Supabase 
 
 ### Option A: GitHub + Vercel dashboard
 
-1. Create a GitHub repository and push this folder:
-
-```bash
-git init
-git add .
-git commit -m "Initial Stacked Stone app"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
-git push -u origin main
-```
-
-2. In Vercel, choose **Add New > Project** and import the GitHub repository.
+1. Push this folder to the GitHub repository: https://github.com/akshpethani1728/stacked-stone-habits
+2. In Vercel, choose **Add New > Project** and import that GitHub repository.
 3. Keep the framework preset as **Other**. No build command is required.
 4. Add these environment variables in Vercel for Production and Preview:
 
