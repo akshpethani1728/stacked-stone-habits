@@ -6,17 +6,17 @@ Repository: https://github.com/akshpethani1728/stacked-stone-habits
 
 ## Current status
 
-- Phase 1 is complete: fresh day-1 state, no demo history, since-aware progress, real Google sign-in hook, cloud sync, and account deletion.
+- Phase 1 is complete: fresh day-1 state, no demo history, since-aware progress, email sign-in with password setup, cloud sync, and account deletion.
 - Phase 2 and Phase 3 features are not started.
-- The app runs in local preview mode without Supabase. When Supabase env vars are configured, it switches to real Google OAuth and cloud sync automatically.
-- GitHub is ready. The Supabase project is active. Google OAuth setup and Vercel deployment are pending.
+- The app runs in local preview mode without Supabase. When Supabase env vars are configured, it switches to email verification and cloud sync automatically.
+- GitHub is ready. The Supabase project is active. Vercel deployment is pending.
 
 ## Architecture
 
 - `index.html` is the deployed frontend. `Stacked Stone app.html` is the same app kept as the working copy.
 - `api/config.js` returns the public Supabase URL and anon key from Vercel environment variables.
 - `api/delete-account.js` verifies the caller's Supabase session and deletes their auth user with the server-only service role key. The `user_state` row is removed by cascade.
-- `supabase/schema.sql` creates `public.user_state`, row-level security policies, and an `updated_at` trigger.
+- `supabase/schema.sql` creates `public.user_state`, row-level security policies, an `updated_at` trigger, and grants for `authenticated`/`service_role`.
 - Each signed-in user has one `user_state` row containing the app's JSON state. The browser keeps `keel.v2` in localStorage as an offline cache.
 - On sign-in, the app loads the cloud state if it exists; otherwise it uploads the current local state.
 - Changes save locally immediately and sync to Supabase after a 700 ms debounce.
@@ -51,12 +51,15 @@ Repository: https://github.com/akshpethani1728/stacked-stone-habits
    - Project URL -> `SUPABASE_URL`
    - `anon` public key -> `SUPABASE_ANON_KEY`
    - `service_role` secret key -> `SUPABASE_SERVICE_ROLE_KEY`
-4. Enable Google auth:
-   - In Google Cloud Console, create an OAuth 2.0 Client ID for a Web application.
-   - Add `https://<PROJECT_REF>.supabase.co/auth/v1/callback` as an authorized redirect URI.
-   - In Supabase **Authentication > Providers > Google**, enable Google and paste the Client ID and Client Secret.
-   - If the Google OAuth consent screen is in Testing mode, add your Google account under Test users.
-5. In Supabase **Authentication > URL Configuration**:
+4. Configure email authentication in Supabase **Authentication > Providers > Email**:
+   - Enable the Email provider and keep **Confirm email** enabled.
+   - OTP expiry: 600 seconds. OTP length: 6 digits.
+   - Password minimum length: 8 characters.
+   - The app flow is: enter email -> verify 6-digit code -> create password -> continue. Returning users can also sign in with email + password.
+5. Configure email delivery and the OTP template:
+   - Supabase's free default email provider sends a sign-in link and does not allow template editing. The app supports clicking that link as a fallback and then prompts for password setup.
+   - To send a 6-digit code, add a custom SMTP provider in **Authentication > Emails > SMTP Settings**, then edit the **Magic Link** template to include `{{ .Token }}` instead of only `{{ .ConfirmationURL }}`.
+6. In Supabase **Authentication > URL Configuration**:
    - Set **Site URL** to your deployed URL, for example `https://stacked-stone.vercel.app`.
    - Add redirect URLs for `https://stacked-stone.vercel.app/**` and, for local development, `http://localhost:3000/**`.
    - If you use Vercel preview deployments, add those preview origins as redirect URLs too.

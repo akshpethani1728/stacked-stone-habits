@@ -43,3 +43,7 @@ drop trigger if exists set_user_state_updated_at on public.user_state;
 create trigger set_user_state_updated_at
 before update on public.user_state
 for each row execute function public.set_user_state_updated_at();
+
+revoke all on public.user_state from anon;
+grant select, insert, update, delete on public.user_state to authenticated;
+grant all on public.user_state to service_role;
