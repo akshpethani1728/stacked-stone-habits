@@ -3,13 +3,14 @@
 Daily discipline app built as a single-file mobile-first frontend with Supabase Auth/database and Vercel deployment.
 
 Repository: https://github.com/akshpethani1728/stacked-stone-habits
+Supabase project: https://kpjarplemhkfzwgpoygy.supabase.co
 
 ## Current status
 
 - Phase 1 is complete: fresh day-1 state, no demo history, since-aware progress, real Google sign-in hook, cloud sync, and account deletion.
 - Phase 2 and Phase 3 features are not started.
 - The app runs in local preview mode without Supabase. When Supabase env vars are configured, it switches to real Google OAuth and cloud sync automatically.
-- GitHub is ready. Vercel deployment is manual. Supabase project creation is waiting on account authentication.
+- GitHub is ready. The Supabase project exists. Schema/auth setup and Vercel deployment are pending credentials and the manual Vercel import.
 
 ## Architecture
 
