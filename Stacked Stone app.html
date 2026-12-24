@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stacked Stone</title>
+<meta name="description" content="Build daily discipline one stone at a time. Routines, quick tasks, goals and progress tracking that work offline.">
 <meta name="theme-color" content="#0D241D">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Stacked Stone">
+<meta name="application-name" content="Stacked Stone">
 <script>
 (()=>{try{const P={sage:{h:150,a:32,bg:'#0D241D'},slate:{h:205,a:42,bg:'#10161D'},stone:{h:38,a:18,lt:1,bg:'#C9B891'},dusk:{h:262,a:330,bg:'#120F29'},ember:{h:18,a:24,bg:'#15100E'},aurora:{h:176,a:280,bg:'#061821'},obsidian:{h:40,a:44,bg:'#09090A'}};const s=JSON.parse(localStorage.getItem('keel.v2')||'null');const k=s&&s.set&&P[s.set.pal]?s.set.pal:'sage';const p=P[k];const r=document.documentElement;const d=!p.lt;r.dataset.pal=k;r.dataset.m=d?'dark':'light';r.dataset.theme=d?'dark':'light';r.style.setProperty('--h',p.h);r.style.setProperty('--ah',p.a);const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content=p.bg}catch(e){}})();
 </script>
@@ -328,6 +337,83 @@ html[data-m=light] #v .quote.rz::after{background:conic-gradient(from 130deg at 
 /* Calm, professional auth surface */
 #v .authcard.rz{border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:0 22px 46px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.2)}
 html[data-m=light] #v .authcard.rz{border-color:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 22px 42px -22px rgba(90,60,20,.36),inset 0 1px 0 rgba(255,255,255,.72)}
+/* Liquid crystal glass: quote card, floating nav and sign-in card */
+html[data-m=dark]{
+  --qTint:8%;--qBlur:34px;--qSat:1.92;--qBright:1.12;--qSpec:.26;--qSheen:.08;--qTop:.07;--qBottom:.035;
+  --qShadow:0 28px 58px -26px rgba(0,0,0,.78),0 10px 24px -14px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 -16px 28px -24px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.055);
+  --qRim:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.5) 10%,rgba(255,255,255,.08) 26%,rgba(255,255,255,.02) 46%,rgba(255,255,255,.16) 64%,rgba(255,255,255,.52) 84%,rgba(255,255,255,.86) 100%);
+  --qRefract:conic-gradient(from 132deg at 50% 50%,rgba(255,255,255,.72),rgba(255,255,255,.15) 12%,transparent 28%,rgba(255,255,255,.22) 47%,transparent 62%,rgba(255,255,255,.44) 78%,rgba(255,255,255,.72));
+  --navTint:5.5%;--navBlur:32px;--navSat:1.92;--navBright:1.12;--navSpec:.22;--navSheen:.085;
+  --navShadow:0 24px 52px -18px rgba(0,0,0,.74),0 6px 18px -10px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 -12px 22px -18px rgba(0,0,0,.38);
+  --navRim:linear-gradient(135deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.42) 12%,rgba(255,255,255,.07) 30%,rgba(255,255,255,.018) 48%,rgba(255,255,255,.14) 68%,rgba(255,255,255,.48) 88%,rgba(255,255,255,.8) 100%);
+  --navRefract:conic-gradient(from 130deg at 50% 50%,rgba(255,255,255,.56),rgba(255,255,255,.1) 14%,transparent 32%,rgba(255,255,255,.18) 50%,transparent 65%,rgba(255,255,255,.36) 82%,rgba(255,255,255,.56));
+  --navAct:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.035) 52%,rgba(255,255,255,.1));
+  --navActSh:inset 0 1px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(0,0,0,.24),inset 0 0 0 1px rgba(255,255,255,.12),0 8px 18px -10px rgba(0,0,0,.55);
+  --authTint:8%;--authBlur:36px;--authSat:1.84;--authBright:1.1;--authSpec:.3;
+  --authShadow:0 28px 58px -26px rgba(0,0,0,.78),0 10px 24px -14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -16px 28px -24px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.055);
+}
+html[data-m=light]{
+  --qTint:12%;--qBlur:32px;--qSat:1.68;--qBright:1.055;--qSpec:.42;--qSheen:.1;--qTop:.09;--qBottom:.03;
+  --qShadow:0 26px 52px -26px rgba(90,60,20,.42),0 8px 20px -14px rgba(90,60,20,.22),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.36),inset 0 -16px 26px -24px rgba(90,60,20,.2),inset 0 0 0 1px rgba(255,255,255,.2);
+  --qRim:linear-gradient(135deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.55) 11%,rgba(255,255,255,.1) 27%,rgba(255,255,255,.03) 46%,rgba(255,255,255,.22) 64%,rgba(255,255,255,.7) 85%,rgba(255,255,255,.98) 100%);
+  --qRefract:conic-gradient(from 132deg at 50% 50%,rgba(255,255,255,.9),rgba(255,255,255,.2) 12%,transparent 28%,rgba(255,255,255,.28) 47%,transparent 62%,rgba(255,255,255,.58) 78%,rgba(255,255,255,.9));
+  --navTint:10%;--navBlur:30px;--navSat:1.72;--navBright:1.055;--navSpec:.4;--navSheen:.1;
+  --navShadow:0 24px 50px -20px rgba(90,60,20,.42),0 6px 16px -10px rgba(90,60,20,.22),inset 0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(255,255,255,.34),inset 0 -12px 22px -18px rgba(90,60,20,.2);
+  --navRim:linear-gradient(135deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.58) 12%,rgba(255,255,255,.12) 30%,rgba(255,255,255,.035) 48%,rgba(255,255,255,.24) 68%,rgba(255,255,255,.72) 88%,rgba(255,255,255,.98) 100%);
+  --navRefract:conic-gradient(from 130deg at 50% 50%,rgba(255,255,255,.82),rgba(255,255,255,.18) 14%,transparent 32%,rgba(255,255,255,.28) 50%,transparent 65%,rgba(255,255,255,.58) 82%,rgba(255,255,255,.82));
+  --navAct:linear-gradient(155deg,rgba(255,255,255,.6),rgba(255,255,255,.24) 52%,rgba(255,255,255,.42));
+  --navActSh:0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(90,60,20,.12),inset 0 0 0 1px rgba(255,255,255,.38),0 6px 14px -10px rgba(90,60,20,.26);
+  --authTint:16%;--authBlur:34px;--authSat:1.68;--authBright:1.055;--authSpec:.44;
+  --authShadow:0 26px 52px -26px rgba(90,60,20,.42),0 8px 20px -14px rgba(90,60,20,.23),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -16px 26px -24px rgba(90,60,20,.2),inset 0 0 0 1px rgba(255,255,255,.2);
+}
+html[data-m=dark][data-theme][data-glass="1"]{--qTint:6.5%;--qBlur:36px;--qSat:1.88;--qBright:1.11;--qSpec:.27;--qSheen:.085;--qTop:.072;--qBottom:.036}
+html[data-m=dark][data-theme][data-glass="2"]{--qTint:5%;--qBlur:38px;--qSat:1.92;--qBright:1.12;--qSpec:.28;--qSheen:.09;--qTop:.075;--qBottom:.035}
+html[data-m=dark][data-theme][data-glass="3"]{--qTint:3.5%;--qBlur:40px;--qSat:1.96;--qBright:1.13;--qSpec:.29;--qSheen:.095;--qTop:.078;--qBottom:.034}
+html[data-m=dark][data-theme][data-glass="4"]{--qTint:2%;--qBlur:42px;--qSat:2;--qBright:1.14;--qSpec:.3;--qSheen:.1;--qTop:.08;--qBottom:.033}
+html[data-m=dark][data-theme][data-glass="5"]{--qTint:1%;--qBlur:44px;--qSat:2.04;--qBright:1.15;--qSpec:.31;--qSheen:.105;--qTop:.082;--qBottom:.032}
+html[data-m=light][data-theme][data-glass="1"]{--qTint:11%;--qBlur:34px;--qSat:1.64;--qBright:1.05;--qSpec:.43;--qSheen:.102;--qTop:.092;--qBottom:.031}
+html[data-m=light][data-theme][data-glass="2"]{--qTint:8.5%;--qBlur:36px;--qSat:1.68;--qBright:1.055;--qSpec:.44;--qSheen:.105;--qTop:.095;--qBottom:.03}
+html[data-m=light][data-theme][data-glass="3"]{--qTint:6%;--qBlur:38px;--qSat:1.72;--qBright:1.06;--qSpec:.45;--qSheen:.108;--qTop:.098;--qBottom:.029}
+html[data-m=light][data-theme][data-glass="4"]{--qTint:3.5%;--qBlur:40px;--qSat:1.76;--qBright:1.065;--qSpec:.46;--qSheen:.11;--qTop:.1;--qBottom:.028}
+html[data-m=light][data-theme][data-glass="5"]{--qTint:1%;--qBlur:42px;--qSat:1.8;--qBright:1.07;--qSpec:.47;--qSheen:.112;--qTop:.102;--qBottom:.027}
+html[data-m][data-theme] #v section.quote.rz{
+  position:relative;isolation:isolate;overflow:hidden;
+  background-color:color-mix(in srgb,var(--p1) var(--qTint),transparent);
+  background-image:radial-gradient(100% 135% at 10% -34%,rgba(255,255,255,var(--qSpec)),transparent 45%),radial-gradient(88% 115% at 104% 116%,color-mix(in srgb,var(--tl) 15%,transparent),transparent 65%),linear-gradient(116deg,transparent 22%,rgba(255,255,255,var(--qSheen)) 37%,rgba(255,255,255,.012) 46%,transparent 60%),linear-gradient(180deg,rgba(255,255,255,var(--qTop)),transparent 34%,rgba(0,0,0,var(--qBottom)));
+  -webkit-backdrop-filter:blur(var(--qBlur)) saturate(var(--qSat)) brightness(var(--qBright)) contrast(1.04);
+  backdrop-filter:blur(var(--qBlur)) saturate(var(--qSat)) brightness(var(--qBright)) contrast(1.04);
+  border:0;box-shadow:var(--qShadow);
+}
+html[data-m] #v section.quote.rz::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:var(--qRim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.96;pointer-events:none;z-index:4}
+html[data-m] #v section.quote.rz::after{content:"";position:absolute;inset:2.4px;border-radius:calc(22px - 2.4px);padding:1px;background:var(--qRefract);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.95;filter:blur(.25px);pointer-events:none;z-index:3}
+html[data-m=dark] #v .quote.rz>p{text-shadow:0 1px 16px rgba(0,0,0,.42)}
+#app #nv.nav.rz{
+  isolation:isolate;overflow:hidden;
+  background-color:color-mix(in srgb,var(--p1) var(--navTint),transparent);
+  background-image:radial-gradient(105% 135% at 12% -40%,rgba(255,255,255,var(--navSpec)),transparent 52%),radial-gradient(85% 120% at 98% 130%,color-mix(in srgb,var(--tl) 15%,transparent),transparent 63%),linear-gradient(114deg,transparent 24%,rgba(255,255,255,var(--navSheen)) 39%,rgba(255,255,255,.015) 48%,transparent 62%),linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%,rgba(0,0,0,.045));
+  -webkit-backdrop-filter:blur(var(--navBlur)) saturate(var(--navSat)) brightness(var(--navBright)) contrast(1.04);
+  backdrop-filter:blur(var(--navBlur)) saturate(var(--navSat)) brightness(var(--navBright)) contrast(1.04);
+  border:0;box-shadow:var(--navShadow);
+}
+#app #nv.nav.rz::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--navRim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.96;pointer-events:none;z-index:4}
+#app #nv.nav.rz::after{content:"";position:absolute;inset:2.4px;border-radius:calc(24px - 2.4px);padding:1px;background:var(--navRefract);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.95;filter:blur(.25px);pointer-events:none;z-index:3}
+#app #nv.nav.rz>button{position:relative;z-index:2;color:var(--ink);opacity:.74}
+#app #nv.nav.rz>button.on{color:var(--ink);opacity:1;background:var(--navAct);box-shadow:var(--navActSh)}
+html[data-m][data-theme] #v .pan.authcard.rz{
+  position:relative;isolation:isolate;overflow:hidden;
+  background-color:color-mix(in srgb,var(--p1) var(--authTint),transparent);
+  background-image:radial-gradient(110% 140% at 10% -34%,rgba(255,255,255,var(--authSpec)),transparent 46%),radial-gradient(88% 115% at 104% 116%,color-mix(in srgb,var(--tl) 14%,transparent),transparent 65%),linear-gradient(116deg,transparent 22%,rgba(255,255,255,var(--qSheen)) 37%,rgba(255,255,255,.012) 46%,transparent 60%),linear-gradient(180deg,rgba(255,255,255,var(--qTop)),transparent 34%,rgba(0,0,0,var(--qBottom)));
+  -webkit-backdrop-filter:blur(var(--authBlur)) saturate(var(--authSat)) brightness(var(--authBright)) contrast(1.04);
+  backdrop-filter:blur(var(--authBlur)) saturate(var(--authSat)) brightness(var(--authBright)) contrast(1.04);
+  border:0;box-shadow:var(--authShadow);
+}
+html[data-m] #v .pan.authcard.rz>*{position:relative;z-index:2}
+html[data-m] #v .pan.authcard.rz::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--qRim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.92;pointer-events:none;z-index:4}
+html[data-m] #v .pan.authcard.rz::after{content:"";position:absolute;inset:2px;border-radius:calc(24px - 2px);padding:1px;background:var(--qRefract);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.9;filter:blur(.35px);pointer-events:none;z-index:3}
+@media(prefers-reduced-transparency:reduce){
+  html[data-m] #v section.quote.rz,html[data-m] #app #nv.nav.rz,html[data-m] #v .pan.authcard.rz{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:linear-gradient(150deg,var(--p1),var(--p2))!important}
+  html[data-m] #v section.quote.rz::before,html[data-m] #v section.quote.rz::after,html[data-m] #app #nv.nav.rz::before,html[data-m] #app #nv.nav.rz::after,html[data-m] #v .pan.authcard.rz::before,html[data-m] #v .pan.authcard.rz::after{display:none!important}
+}
 /* Tactile taps and quiet state changes */
 button,.btn,.ck,.nav button,.sun,.cd,.wd button,.rowAct,.rToggle{transition:transform .24s var(--ease-spring),box-shadow .24s var(--ease-out),background-color .24s var(--ease-out),border-color .24s var(--ease-out),color .2s ease,opacity .2s ease}
 .btn:active{transform:translateY(1px) scale(.965);transition-duration:.08s;filter:brightness(.97)}
@@ -460,7 +546,7 @@ const G=(id,t,ty,n,ms)=>({id,t,ty,due:iso(addD(T,n)),ms:ms.map(x=>({t:x,d:0}))})
 return{v:1,since:TD,qi:0,set:{mode:'system',pal:'sage'},fired:{},best:0,r:[R('r1','Workout','Morning','6:30 am',[1,2,3,4,5,6],0),R('r2','Plan the day','Morning','7:30 am',A,1),R('r3','Deep work, 2 hours','Daytime','10:00 am',W,1),R('r4','Read 20 pages','Evening','9:00 pm',A,1),R('r5','Phone off by 10','Evening','10:00 pm',A,0)],q,
 goals:[G('g1','Launch portfolio website','s',24,['Wireframes','Write case studies','Build and deploy','Share with five people']),G('g2','Three-month emergency fund','s',70,['Open separate account','Reach one month','Reach three months']),G('g3','Run a half marathon','l',210,['Run 5K without stopping','Run 10K','Register for a race','Finish the race']),G('g4','Move into a senior product role','l',400,['Lead one project end to end','Find a mentor','Present to leadership'])]}}
 let S;try{S=JSON.parse(localStorage.getItem('keel.v2'))}catch(e){}if(!S||S.v!==1){S=seed();try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}}
-let cloud=null,cloudUser=null,cloudLoading=false,cloudApplying=false,syncTimer=null,syncing=false,syncAgain=false,backendChecked=false,authTimer=null;
+let cloud=null,cloudUser=null,cloudLoading=false,cloudApplying=false,syncTimer=null,syncing=false,syncAgain=false,backendChecked=false,authTimer=null,deferredInstall=null;
 const save=()=>{try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}if(cloud&&cloudUser&&!cloudApplying)queueCloudSync()};
 const V={tab:'today',gt:'s',mo:0,sel:TD,ro:{}};
 function authDefaults(){return{step:'email',email:'',otp:['','','','','',''],pw:'',pw2:'',busy:false,err:'',info:'',cooldown:0}}
@@ -568,10 +654,35 @@ return`${topbar()}<h1>Review</h1><p class="sub">Your performance, in three views
 <div class="cal">${'SMTWTFS'.split('').map(c=>`<span>${c}</span>`).join('')}${cs.map(d=>{const k=iso(d);return`<button class="cd ${d.getMonth()!==f.getMonth()?'o':''} ${k===V.sel?'sel':''} ${k===TD?'td':''}" style="--r:${day(k).r}" data-a="day" data-d="${k}">${d.getDate()}</button>`}).join('')}</div>
 <div class="pan rz dayDetail"><b style="font-weight:600">${fmt(V.sel,{weekday:'long',month:'long',day:'numeric'})}</b><p class="gd" style="margin:6px 0 0">Routine ${sd.rd} of ${sd.rt}. Quick tasks done: ${sd.qd}.${qs.length?' '+qs.map(q=>esc(q.t)).join(', ')+'.':''}</p></div>`};
 VIEWS.set=()=>{const u=S.user,s=S.set,best=S.best||0;return`<div class="mh"><button class="btn" data-a="back" aria-label="Back">‹</button><b>Settings</b><span style="width:40px"></span></div><p class="blk">Account</p><div class="pan rz" style="padding:16px 18px"><div class="row" style="border:0;box-shadow:none;padding:0"><div class="logo in" style="border-radius:50%;font-weight:600">${esc(u.name[0])}</div><div class="rt"><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div><button class="btn" data-a="out">Sign out</button></div></div><p class="blk">Appearance</p><div class="seg in" style="grid-template-columns:repeat(3,1fr)">${['system','light','dark'].map(m=>`<button class="${s.mode===m?'on':''}" data-a="mode" data-m="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><div class="pan rz sw">${Object.entries(PAL).map(([k,p])=>`<div><button class="${s.pal===k?'on':''}" data-a="pal" data-k="${k}" aria-pressed="${s.pal===k}" aria-label="${p.n} palette${p.l&&best<p.l?', locked until '+p.l+'-day streak':''}" style="background:linear-gradient(135deg,hsl(${p.h} 28% 42%) 50%,hsl(${p.a} 55% 55%) 50%);${p.l&&best<p.l?'opacity:.5':''}">${p.l&&best<p.l?LOCK:''}</button><small>${p.n}${p.l?'<br>'+(best<p.l?p.l+' days':'open'):''}</small></div>`).join('')}</div><div class='pan rz' style='padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px'><div class='rt'><b>Glass effect</b><small>Frosted panels when your weekly score is above 65</small></div><button class='btn' data-a='gl' aria-pressed="${s.gl!=='off'}">${s.gl==='off'?'Off':'Auto'}</button></div><p class="blk">Reminders</p><div class="pan rz" style="padding:16px 18px"><div class="rt"><b>${perm==='granted'?'Notifications are on':perm==='unsupported'?'Notifications unavailable':'Notifications are off'}</b><small>${perm==='unsupported'?'This browser does not support notifications.':'Set a time and a bell on each routine.'}</small></div><div style="display:flex;gap:10px;margin-top:14px">${perm==='granted'||perm==='unsupported'?'':'<button class="btn" data-a="perm">Allow notifications</button>'}<button class="btn" data-a="test">Send a test</button></div></div><p class="blk" style="margin-top:26px">Your data</p><div class="pan rz" style="padding:16px 18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-a="exp">Export data</button><button class="btn danger" data-a="dacc">${V.cf2?'Tap again to confirm':'Delete account'}</button></div>`};
+function isStandalone(){try{return !!(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches))||navigator.standalone===true}catch(e){return false}}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)}
+function installMode(){if(isStandalone())return 'installed';if(deferredInstall)return 'ready';return isIOS()?'ios':'howto'}
+function installCardInner(){
+  const m=installMode();let t='Install Stacked Stone',s='Use your browser menu to install this app or add it to your home screen. Works offline.',l='How to install',dis=false;
+  if(m==='installed'){t='App installed';s='Stacked Stone is open as an app on this device. Routines, tasks and themes work offline.';l='Installed';dis=true}
+  else if(m==='ready'){s='Add it to your home screen. Opens full screen and works offline.';l='Install app'}
+  else if(m==='ios'){s='Tap Share, then Add to Home Screen. Opens full screen and works offline.'}
+  return `<div class="rt"><b>${t}</b><small>${s}</small></div><button class="btn ghost sm" data-a="install"${dis?' disabled aria-disabled="true"':''}>${l}</button>`;
+}
+async function installApp(){
+  const m=installMode();
+  if(m==='installed'){note('Stacked Stone is already installed',1);return}
+  if(deferredInstall){
+    const p=deferredInstall;deferredInstall=null;
+    try{await p.prompt();const c=await p.userChoice;note(c&&c.outcome==='accepted'?'Installing Stacked Stone…':'Installation cancelled. You can install from your browser menu.',1)}
+    catch(e){note('Use your browser menu to install Stacked Stone',1)}
+    if(V.tab==='set'&&S.user)render();
+    return;
+  }
+  note(m==='ios'?'Tap Share, then Add to Home Screen':'Open your browser menu and choose Install app or Add to Home Screen',1);
+}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;if(V.tab==='set'&&S.user)render()});
+window.addEventListener('appinstalled',()=>{deferredInstall=null;note('Stacked Stone installed',1);if(V.tab==='set'&&S.user)render()});
 VIEWS.set=()=>{const u=S.user,s=S.set,best=S.best||0,gi=glassInfo(perf(7).sc),on=s.gl!=='off'&&gi.l>0,denied=perm==='denied',ask=perm==='default';
 const glSub=on?`Level ${gi.l} of 5 · score ${gi.sc}${gi.next?' · next at '+gi.next:' · max'}. Deepens every 15 points.`:s.gl==='off'?'Glass depth is paused.':'Reach weekly score 40 to start.';
 return`<div class="mh"><button class="btn ghost" data-a="back" aria-label="Back">‹</button><b>Settings</b><span style="width:38px"></span></div><p class="blk">Account</p><div class="pan rz acct"><div class="row"><div class="logo in" style="border-radius:50%;font-weight:600">${esc(u.name[0]||'S')}</div><div class="rt"><b>${esc(u.name)}</b><small>${esc(u.email)}</small></div><button class="btn ghost sm" data-a="out">Sign out</button></div></div><p class="blk">Appearance</p><div class="seg in" style="grid-template-columns:repeat(3,1fr)">${['system','light','dark'].map(m=>`<button class="${s.mode===m?'on':''}" data-a="mode" data-m="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><div class="pan rz sw">${Object.entries(PAL).map(([k,p])=>`<div><button class="${s.pal===k?'on':''}" data-a="pal" data-k="${k}" aria-pressed="${s.pal===k}" aria-label="${p.n} palette${p.l&&best<p.l?', locked until '+p.l+'-day streak':''}" style="background:linear-gradient(135deg,hsl(${p.h} 28% 42%) 50%,hsl(${p.a} 55% 55%) 50%);${p.l&&best<p.l?'opacity:.5':''}">${p.l&&best<p.l?LOCK:''}</button><small>${p.n}${p.l?'<br>'+(best<p.l?p.l+' days':'open'):''}</small></div>`).join('')}</div>
 <div class="pan rz setCard"><div class="rt"><b>Glass depth</b><small>${glSub}</small><div class="gMeter" aria-label="Glass level ${on?gi.l:0} of 5">${[1,2,3,4,5].map(i=>`<i class="${on&&i<=gi.l?'on':''}"></i>`).join('')}</div></div><button class="btn ghost sm" data-a="gl" aria-pressed="${s.gl!=='off'}">${s.gl==='off'?'Off':'Auto'}</button></div>
+<p class="blk">App</p><div class="pan rz setCard" id="installCard">${installCardInner()}</div>
 <p class="blk">Reminders</p><div class="pan rz setCard" style="display:block"><div class="rt"><b>${perm==='granted'?'Notifications are on':perm==='unsupported'?'Notifications unavailable':denied?'Notifications are blocked':'Notifications are off'}</b><small>${perm==='unsupported'?'This browser does not support notifications.':denied?'Allow notifications for this site in your browser settings, then return here.':'Set a time and a bell on each routine.'}</small></div><div class="setBtns">${ask?'<button class="btn" data-a="perm">Allow notifications</button>':''}<button class="btn ghost sm" data-a="test">Send a test</button></div></div>
 <p class="blk">Your data</p><div class="pan rz setCard dataCard"><div class="rt"><b>Backup or delete</b><small>Download a JSON copy of your data, or permanently delete your account and cloud data.</small></div><div class="setBtns"><button class="btn ghost sm" data-a="exp">Export data</button><button class="btn danger sm" data-a="dacc">${V.cf2?'Tap again to confirm':'Delete account'}</button></div></div>`};
 function authLogo(){return `<div class="logo rz authlogo"><svg width="40" height="40" viewBox="0 0 24 24">${STONES}</svg></div>`}
@@ -664,6 +775,7 @@ else if(a==='md'){S.goals.find(g=>g.id===el.dataset.g).ms.splice(i,1)}
 else if(a==='ma'){const v=el.previousElementSibling.value.trim();if(!v)return;S.goals.find(g=>g.id===el.dataset.g).ms.push({t:v,d:0});V.enter={type:'ms',g:el.dataset.g}}
 else if(a==='sz'){const r=S.r.find(x=>x.id===i);$('#toast').innerHTML='';setTimeout(()=>remind(r),6e5)}
 else if(a==='exp'){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='stacked-stone-'+TD+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),1000);note('Backup downloaded',1)}
+else if(a==='install'){installApp();return}
 else if(a==='dacc'){if(!V.cf2){V.cf2=1;render();return}deleteAccount();return}
 const go=()=>{save();render()};document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches?document.startViewTransition(go):go()});
 document.addEventListener('keydown',e=>{if(V.sh){if(e.key==='Escape'){e.preventDefault();V.sh=null;V.cf=0;V.refocus=1;render();return}if(e.key==='Tab'){const f=[...document.querySelectorAll('.shl button,.shl input,.shl select')].filter(x=>!x.disabled);if(!f.length)return;const first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}return}}if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.mg){e.preventDefault();e.target.nextElementSibling.click();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-a][tabindex="0"]')){e.preventDefault();e.target.click();return}const m={qi:'qa',ri:'ra',f1:'sv'}[e.target.id];if(e.key==='Enter'&&m)document.querySelector('[data-a='+m+']').click()});
@@ -710,8 +822,10 @@ document.addEventListener('paste',e=>{
  const next=document.querySelector('[data-otp="'+Math.min(5,txt.length)+'"]');if(next)next.focus();
 });
 document.addEventListener('change',e=>{if(e.target.type==='time'){const r=S.r.find(x=>x.id===e.target.dataset.i);if(r&&e.target.value){r.t24=e.target.value;r.tm=tmf(r.t24);save();render()}}});
+try{const t=new URLSearchParams(location.search).get('tab');if(t==='set'){V.prev='today';V.tab='set'}else if(['today','rt','q','g','r'].includes(t))V.tab=t}catch(e){}
 applyTheme();render();
 initBackend();
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
 async function initBackend(){
   try{
     const r=await fetch('/api/config',{cache:'no-store'});
