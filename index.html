@@ -569,7 +569,11 @@ function armDayRollover(){
   const n=new Date(),nx=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,0,60);
   dayTimer=setTimeout(()=>{syncDay();armDayRollover()},Math.max(250,Math.min(2147483000,nx.getTime()-n.getTime())));
 }
-function authDefaults(){return{step:'email',email:'',otp:['','','','','',''],pw:'',pw2:'',busy:false,err:'',info:'',cooldown:0}}
+function authDefaults(){return{step:'email',email:'',otp:['','','','','',''],pw:'',pw2:'',busy:false,err:'',info:'',cooldown:0,showCode:false}}
+function authRedirectUrl(){try{return new URL('./',location.href).href}catch(e){return location.origin+'/'}}
+function lastAuthEmail(){try{return localStorage.getItem('keel.email')||''}catch(e){return ''}}
+function rememberAuthEmail(email){try{if(email)localStorage.setItem('keel.email',email)}catch(e){}}
+function clearAuthUrl(){try{const u=new URL(location.href);['code','error','error_code','error_description','access_token','refresh_token','expires_in','expires_at','token_type','provider_token','provider_refresh_token','type'].forEach(k=>u.searchParams.delete(k));u.hash='';history.replaceState(null,'',u.pathname+u.search)}catch(e){}}
 function localOwner(){try{return localStorage.getItem('keel.owner')||''}catch(e){return ''}}
 function setLocalOwner(id){try{if(id)localStorage.setItem('keel.owner',id);else localStorage.removeItem('keel.owner')}catch(e){}}
 V.auth=authDefaults();
@@ -720,10 +724,10 @@ function login(){
   const a=V.auth||authDefaults(),step=a.step||'email',busy=!!a.busy,otp=Array.isArray(a.otp)&&a.otp.length===6?a.otp:['','','','','',''];
   const mail=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>`;
   const lock=`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
-  if(step==='email')return authShell(`<div class="pan rz authcard"><p class="authstep">Step 1 of 3</p><h2>Let’s get you in</h2><p class="ah">Enter your email and we’ll send you a verification email. New here? Your account is created after you verify.</p>${authMsg(a)}<label class="authlabel" for="authEmail">Email address</label><div class="authfield">${mail}<input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="${esc(a.email||'')}" ${busy?'disabled':''}></div><button class="btn authbtn" data-a="sendotp" ${busy?'disabled':''}>${busy?'Sending code…':'Send verification code'}</button><button class="authlink" data-a="authmode" data-m="signin" ${busy?'disabled':''}>Already have a password? <b>Sign in</b></button></div><p class="authfoot">We’ll only use your email for sign-in and account recovery.</p>`);
-  if(step==='signin')return authShell(`<div class="pan rz authcard"><p class="authstep">Welcome back</p><h2>Sign in with your password</h2><p class="ah">Use the email and password you set up for Stacked Stone.</p>${authMsg(a)}<label class="authlabel" for="authEmail">Email address</label><div class="authfield">${mail}<input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="${esc(a.email||'')}" ${busy?'disabled':''}></div><label class="authlabel" for="authPw">Password</label><div class="authfield">${lock}<input id="authPw" type="password" autocomplete="current-password" placeholder="Your password" value="${esc(a.pw||'')}" ${busy?'disabled':''}></div><button class="btn authbtn" data-a="signinpw" ${busy?'disabled':''}>${busy?'Signing in…':'Sign in'}</button><button class="authlink" data-a="authmode" data-m="email" ${busy?'disabled':''}>Use a verification code instead</button></div><p class="authfoot">Forgot your password? Use a code to sign in and set a new one.</p>`);
-  if(step==='otp')return authShell(`<div class="pan rz authcard"><p class="authstep">Step 2 of 3</p><h2>Check your inbox</h2><p class="ah">We sent a verification email to <b>${esc(a.email||'')}</b>. Enter the 6-digit code below, or open the sign-in link if that’s what arrived.</p>${authMsg(a)}<div class="otprow" role="group" aria-label="6-digit verification code">${otp.map((d,i)=>`<input class="otpbox" data-otp="${i}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="${esc(d||'')}" aria-label="Digit ${i+1}" ${i===0?'autocomplete="one-time-code"':'autocomplete="off"'} ${busy?'disabled':''}>`).join('')}</div><button class="btn authbtn" data-a="verifyotp" ${busy?'disabled':''}>${busy?'Verifying…':'Verify & continue'}</button><button class="authlink" data-a="resendotp" ${busy||a.cooldown>0?'disabled':''}>${a.cooldown>0?`Resend code in ${a.cooldown}s`:'Resend code'}</button><button class="authlink" data-a="otpback" ${busy?'disabled':''}>← Change email</button></div><p class="authfoot">Tip: if your email contains a sign-in link instead of a code, open it in this browser and you’ll go straight to password setup.</p>`);
-  if(step==='password')return authShell(`<div class="pan rz authcard"><p class="authstep">Step 3 of 3</p><h2>Create your password</h2><p class="ah">Your email is verified. Set a password so you can sign in quickly next time.</p>${authMsg(a)}<label class="authlabel" for="authPw">New password</label><div class="authfield">${lock}<input id="authPw" type="password" autocomplete="new-password" placeholder="At least 8 characters" value="${esc(a.pw||'')}" ${busy?'disabled':''}></div><label class="authlabel" for="authPw2">Confirm password</label><div class="authfield">${lock}<input id="authPw2" type="password" autocomplete="new-password" placeholder="Type it again" value="${esc(a.pw2||'')}" ${busy?'disabled':''}></div><p class="authhint">Use at least 8 characters. A mix of letters, numbers and symbols is even better.</p><button class="btn authbtn" data-a="setpw" ${busy?'disabled':''}>${busy?'Saving password…':'Save password & continue'}</button><button class="authlink" data-a="authcancel" ${busy?'disabled':''}>Cancel and use a different email</button></div><p class="authfoot">You’ll stay signed in on this device after setup.</p>`);
+  if(step==='email')return authShell(`<div class="pan rz authcard"><p class="authstep">Step 1 of 2</p><h2>Let’s get you in</h2><p class="ah">Enter your email and we’ll send you a secure verification link. New here? Click the link to create your account and set a password.</p>${authMsg(a)}<label class="authlabel" for="authEmail">Email address</label><div class="authfield">${mail}<input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="${esc(a.email||'')}" ${busy?'disabled':''}></div><button class="btn authbtn" data-a="sendotp" ${busy?'disabled':''}>${busy?'Sending link…':'Send verification link'}</button><button class="authlink" data-a="authmode" data-m="signin" ${busy?'disabled':''}>Already have a password? <b>Sign in</b></button></div><p class="authfoot">We’ll only use your email for sign-in and account recovery.</p>`);
+  if(step==='signin')return authShell(`<div class="pan rz authcard"><p class="authstep">Welcome back</p><h2>Sign in with your password</h2><p class="ah">Use the email and password you set up for Stacked Stone.</p>${authMsg(a)}<label class="authlabel" for="authEmail">Email address</label><div class="authfield">${mail}<input id="authEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="${esc(a.email||'')}" ${busy?'disabled':''}></div><label class="authlabel" for="authPw">Password</label><div class="authfield">${lock}<input id="authPw" type="password" autocomplete="current-password" placeholder="Your password" value="${esc(a.pw||'')}" ${busy?'disabled':''}></div><button class="btn authbtn" data-a="signinpw" ${busy?'disabled':''}>${busy?'Signing in…':'Sign in'}</button><button class="authlink" data-a="authmode" data-m="email" ${busy?'disabled':''}>Use a verification link instead</button></div><p class="authfoot">Forgot your password? Use a verification link to sign in and set a new one.</p>`);
+  if(step==='link')return authShell(`<div class="pan rz authcard"><p class="authstep">Email sent</p><h2>Check your inbox</h2><p class="ah">We sent a verification email to <b>${esc(a.email||'')}</b>. ${a.showCode?'Enter the 6-digit code below, or click the link in the email.':'Open the email and click the verification button to continue.'}</p>${authMsg(a)}${a.showCode?`<div class="otprow" role="group" aria-label="6-digit verification code">${otp.map((d,i)=>`<input class="otpbox" data-otp="${i}" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" value="${esc(d||'')}" aria-label="Digit ${i+1}" ${i===0?'autocomplete="one-time-code"':'autocomplete="off"'} ${busy?'disabled':''}>`).join('')}</div><button class="btn authbtn" data-a="verifyotp" ${busy?'disabled':''}>${busy?'Verifying…':'Verify & continue'}</button><button class="authlink" data-a="hidecode" ${busy?'disabled':''}>Use the verification link instead</button><button class="authlink" data-a="resendotp" ${busy||a.cooldown>0?'disabled':''}>${busy?'Sending…':a.cooldown>0?`Resend email in ${a.cooldown}s`:'Resend verification email'}</button>`:`<button class="btn authbtn" data-a="resendotp" ${busy||a.cooldown>0?'disabled':''}>${busy?'Sending…':a.cooldown>0?`Resend email in ${a.cooldown}s`:'Resend verification email'}</button><button class="authlink" data-a="showcode" ${busy?'disabled':''}>Have a 6-digit code instead?</button>`}<button class="authlink" data-a="otpback" ${busy?'disabled':''}>← Use a different email</button></div><p class="authfoot">The link opens in this browser and takes you straight to password setup. If it expires, send a new one.</p>`);
+  if(step==='password')return authShell(`<div class="pan rz authcard"><p class="authstep">Final step</p><h2>Create your password</h2><p class="ah">Your email is verified. Create a password so you can sign in next time without waiting for a link.</p>${authMsg(a)}<label class="authlabel" for="authPw">New password</label><div class="authfield">${lock}<input id="authPw" type="password" autocomplete="new-password" placeholder="At least 8 characters" value="${esc(a.pw||'')}" ${busy?'disabled':''}></div><label class="authlabel" for="authPw2">Confirm password</label><div class="authfield">${lock}<input id="authPw2" type="password" autocomplete="new-password" placeholder="Type it again" value="${esc(a.pw2||'')}" ${busy?'disabled':''}></div><p class="authhint">Use at least 8 characters. A mix of letters, numbers and symbols is even better.</p><button class="btn authbtn" data-a="setpw" ${busy?'disabled':''}>${busy?'Saving password…':'Save password & continue'}</button><button class="authlink" data-a="authcancel" ${busy?'disabled':''}>Cancel and use a different email</button></div><p class="authfoot">You’ll stay signed in on this device after setup.</p>`);
   return authShell(`<div class="pan rz authcard"><h2>Let’s get you in</h2><button class="btn authbtn" data-a="authmode" data-m="email">Continue with email</button></div>`);
 }
 function render(){
@@ -743,7 +747,7 @@ function render(){
  if(!V.init){V.an=1;V.init=1}const A=!!V.an;V.an=0;$('#v').classList.toggle('ani',A);$('#nv').classList.toggle('ani',A);
  if(A){document.querySelectorAll('#v>*').forEach((c,i)=>c.style.animationDelay=Math.min(i,12)*50+'ms');document.querySelectorAll('#v .hero svg rect').forEach((r,i)=>r.style.animationDelay=(i*65+140)+'ms');document.querySelectorAll('#v .big').forEach(e=>cnt(e,0))}
  else if(oldBig!=null&&!isNaN(oldBig)){document.querySelectorAll('#v .big').forEach(e=>cnt(e,oldBig))}
- if(!S.user&&cloud&&V.auth&&!V.auth.busy){setTimeout(()=>{if(S.user)return;const t=V.auth.step==='otp'?document.querySelector('[data-otp="0"]'):V.auth.step==='password'?document.querySelector('#authPw'):document.querySelector('#authEmail');if(t&&document.activeElement!==t)t.focus()},70)}
+ if(!S.user&&cloud&&V.auth&&!V.auth.busy){setTimeout(()=>{if(S.user)return;const sel=V.auth.step==='link'?(V.auth.showCode?'[data-otp="0"]':''):V.auth.step==='password'||V.auth.step==='signin'?'#authPw':'#authEmail';const t=sel?document.querySelector(sel):null;if(t&&document.activeElement!==t)t.focus()},70)}
  if(V.pop){const p=document.querySelector('.ck[data-i="'+V.pop+'"]');if(p){p.classList.add('pop');const r=p.closest('.row');if(r)r.classList.add('just')}document.querySelectorAll('#v .hero .tk i,#v .momentum .tk i').forEach(el=>el.classList.add('grow-fx'))}
  if(V.enter){const E=V.enter;let el=null;if(E.type==='q'){const ed=document.querySelector('#v [data-k="q"][data-i="'+E.id+'"]');el=ed&&ed.closest('.row')}else if(E.type==='r'){const ed=document.querySelector('#v [data-a="ed"][data-k="r"][data-i="'+E.id+'"]');el=ed&&ed.closest('.rBlock')}else if(E.type==='g'){const ed=document.querySelector('#v [data-a="ed"][data-k="g"][data-i="'+E.id+'"]');el=ed&&ed.closest('.gc')}else if(E.type==='ms'){const ed=document.querySelector('#v [data-a="ed"][data-k="g"][data-i="'+E.g+'"]');const gc=ed&&ed.closest('.gc');if(gc){const m=gc.querySelectorAll('.ms');el=m[m.length-1]}}if(el)el.classList.add('fx-in');V.enter=null}
  const sb=sc.style.scrollBehavior;sc.style.scrollBehavior='auto';sc.scrollTop=y;sc.style.scrollBehavior=sb}
@@ -767,10 +771,12 @@ else if(a==='login'){if(cloud){if(V.auth.step==='email')sendOtp(false);return}S.
 else if(a==='sendotp'){sendOtp(false);return}
 else if(a==='resendotp'){sendOtp(true);return}
 else if(a==='verifyotp'){verifyOtpCode();return}
+else if(a==='showcode'){V.auth.showCode=true;V.auth.err='';V.an=1;render();return}
+else if(a==='hidecode'){V.auth.showCode=false;V.auth.otp=['','','','','',''];V.auth.err='';V.an=1;render();return}
 else if(a==='setpw'){savePassword();return}
 else if(a==='signinpw'){signInPassword();return}
-else if(a==='authmode'){clearInterval(authTimer);authTimer=null;V.auth.step=el.dataset.m||'signin';V.auth.busy=false;V.auth.err='';V.auth.info='';V.auth.pw='';V.auth.pw2='';V.auth.cooldown=0;V.an=1;render();return}
-else if(a==='otpback'){clearInterval(authTimer);authTimer=null;V.auth.step='email';V.auth.otp=['','','','','',''];V.auth.pw='';V.auth.pw2='';V.auth.busy=false;V.auth.err='';V.auth.info='';V.auth.cooldown=0;V.an=1;render();return}
+else if(a==='authmode'){clearInterval(authTimer);authTimer=null;V.auth.step=el.dataset.m||'signin';V.auth.busy=false;V.auth.err='';V.auth.info='';V.auth.pw='';V.auth.pw2='';V.auth.cooldown=0;V.auth.showCode=false;V.an=1;render();return}
+else if(a==='otpback'){clearInterval(authTimer);authTimer=null;V.auth.step='email';V.auth.otp=['','','','','',''];V.auth.pw='';V.auth.pw2='';V.auth.busy=false;V.auth.err='';V.auth.info='';V.auth.cooldown=0;V.auth.showCode=false;V.an=1;render();return}
 else if(a==='authcancel'){authCancel();return}
 else if(a==='out'){if(cloud){signOutCloud();return}S.user=null;V.tab='today'}
 else if(a==='mode'){S.set.mode=el.dataset.m;applyTheme()}
@@ -850,13 +856,14 @@ applyTheme();render();armDayRollover();
 initBackend();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
 async function initBackend(){
+  captureAuthErrorFromUrl();
   try{
     const r=await fetch('/api/config',{cache:'no-store'});
     if(!r.ok)return;
     const cfg=await r.json();
     if(!cfg||!cfg.url||!cfg.anonKey)return;
     const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-    cloud=createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    cloud=createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:'implicit'}});
     cloud.auth.onAuthStateChange((event,session)=>{
       if(event==='SIGNED_OUT'){
         if(cloudUser||S.user||V.auth.step!=='email'){
@@ -882,26 +889,40 @@ function authReset(keepEmail){
 }
 function needsPassword(u){return !(u&&u.user_metadata&&u.user_metadata.password_set===true)}
 function friendlyAuthError(err){
-  const m=(err&&err.message)||'';
-  if(/rate limit|too many|security purposes/i.test(m))return 'Too many attempts. Please wait a moment and try again.';
-  if(/invalid email|unable to validate email|email address/i.test(m))return 'Enter a valid email address.';
-  if(/invalid login credentials/i.test(m))return 'Incorrect email or password.';
-  if(/otp|token|expired/i.test(m))return 'That code is invalid or expired. Try again or resend.';
-  if(/password/i.test(m))return m;
+  const m=(err&&err.message)||'',c=(err&&(err.code||err.error_code))||'',s=(c+' '+m).toLowerCase();
+  if(/email_address_not_authorized|email address not authorized|email_provider_disabled|email provider is disabled/.test(s))return 'Email delivery is not configured for that address yet. Please contact the site owner.';
+  if(/over_email_send_rate_limit|email rate limit exceeded|rate limit|too many|security purposes/.test(s))return 'Too many email requests. Please wait a minute and try again.';
+  if(/otp_expired|expired|invalid.*link|link.*invalid/.test(s))return 'That verification link is invalid or has expired. Send a new one.';
+  if(/error sending.*email|failed to send.*email|smtp/.test(s))return 'We couldn’t send the email right now. Please try again in a moment.';
+  if(/invalid email|unable to validate email|email address/.test(s))return 'Enter a valid email address.';
+  if(/invalid login credentials/.test(s))return 'Incorrect email or password.';
+  if(/otp|token/.test(s))return 'That code is invalid or expired. Try again or resend.';
+  if(/password/.test(s))return m;
   return m||'Something went wrong. Please try again.';
+}
+function captureAuthErrorFromUrl(){
+  try{
+    const hs=new URLSearchParams(location.hash.replace(/^#/,'')),qs=new URLSearchParams(location.search);
+    const err=hs.get('error')||qs.get('error')||'',code=hs.get('error_code')||qs.get('error_code')||'',desc=hs.get('error_description')||qs.get('error_description')||'';
+    if(!err&&!code&&!desc)return false;
+    clearAuthUrl();authReset();V.auth.email=lastAuthEmail();
+    V.auth.err=friendlyAuthError({message:(code+' '+err+' '+desc).replace(/\+/g,' ').trim(),code});V.an=1;
+    return true;
+  }catch(e){return false}
 }
 function startAuthCooldown(sec){
   clearInterval(authTimer);authTimer=null;V.auth.cooldown=sec;
   authTimer=setInterval(()=>{
-    if(!V.auth||V.auth.step!=='otp'){clearInterval(authTimer);authTimer=null;return}
+    if(!V.auth||V.auth.step!=='link'){clearInterval(authTimer);authTimer=null;return}
     V.auth.cooldown=Math.max(0,(V.auth.cooldown||0)-1);
     const b=document.querySelector('[data-a="resendotp"]');
-    if(V.auth.cooldown>0){if(b){b.disabled=true;b.textContent='Resend code in '+V.auth.cooldown+'s'}}
-    else{clearInterval(authTimer);authTimer=null;if(b){b.disabled=false;b.textContent='Resend code'}}
+    if(V.auth.cooldown>0){if(b){b.disabled=true;b.textContent='Resend email in '+V.auth.cooldown+'s'}}
+    else{clearInterval(authTimer);authTimer=null;if(b){b.disabled=false;b.textContent='Resend verification email'}}
   },1000);
 }
 function showPasswordStep(u){
   if(!u)return;
+  rememberAuthEmail(u.email||V.auth.email);clearAuthUrl();
   const same=cloudUser&&cloudUser.id===u.id&&V.auth.step==='password';
   cloudUser=u;
   if(same){if(S.user){S.user=null;try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}render()}return}
@@ -915,11 +936,11 @@ async function sendOtp(resend){
   if(resend&&V.auth.cooldown>0)return;
   const email=(V.auth.email||'').trim().toLowerCase();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){V.auth.err='Enter a valid email address.';V.auth.step='email';V.an=1;render();return}
-  V.auth.email=email;V.auth.busy=true;V.auth.err='';V.auth.info='';V.an=1;render();
+  V.auth.email=email;rememberAuthEmail(email);V.auth.busy=true;V.auth.err='';V.auth.info='';V.an=1;render();
   let res;
-  try{res=await cloud.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:location.origin}})}catch(e){res={error:e}}
+  try{res=await cloud.auth.signInWithOtp({email,options:{shouldCreateUser:true,emailRedirectTo:authRedirectUrl()}})}catch(e){res={error:e}}
   if(res&&res.error){V.auth.busy=false;V.auth.err=friendlyAuthError(res.error);V.an=1;render();return}
-  V.auth.busy=false;V.auth.step='otp';V.auth.otp=['','','','','',''];V.auth.pw='';V.auth.pw2='';V.auth.info='Check your inbox at '+email+'. Enter the code, or open the sign-in link if that’s what arrived.';V.an=1;startAuthCooldown(30);render();
+  V.auth.busy=false;V.auth.step='link';V.auth.showCode=false;V.auth.otp=['','','','','',''];V.auth.pw='';V.auth.pw2='';V.auth.info='';V.an=1;startAuthCooldown(60);render();
 }
 async function verifyOtpCode(){
   if(!cloud||V.auth.busy)return;
@@ -977,6 +998,7 @@ async function authCancel(){
 }
 async function handleSession(session){
   if(!cloud||!session||!session.user)return;
+  clearAuthUrl();rememberAuthEmail(session.user.email||'');
   if(needsPassword(session.user)){showPasswordStep(session.user);return}
   if(cloudLoading)return;
   cloudLoading=true;
