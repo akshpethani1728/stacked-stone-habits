@@ -339,73 +339,76 @@ html[data-m=light] #v .quote.rz::after{background:conic-gradient(from 130deg at 
 html[data-m=light] #v .authcard.rz{border-color:color-mix(in srgb,var(--ink) 8%,transparent);box-shadow:0 22px 42px -22px rgba(90,60,20,.36),inset 0 1px 0 rgba(255,255,255,.72)}
 /* Liquid crystal glass: quote card, floating nav and sign-in card */
 html[data-m=dark]{
-  --qTint:8%;--qBlur:34px;--qSat:1.92;--qBright:1.12;--qSpec:.26;--qSheen:.08;--qTop:.07;--qBottom:.035;
-  --qShadow:0 28px 58px -26px rgba(0,0,0,.78),0 10px 24px -14px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 -16px 28px -24px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.055);
-  --qRim:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,.5) 10%,rgba(255,255,255,.08) 26%,rgba(255,255,255,.02) 46%,rgba(255,255,255,.16) 64%,rgba(255,255,255,.52) 84%,rgba(255,255,255,.86) 100%);
-  --qRefract:conic-gradient(from 132deg at 50% 50%,rgba(255,255,255,.72),rgba(255,255,255,.15) 12%,transparent 28%,rgba(255,255,255,.22) 47%,transparent 62%,rgba(255,255,255,.44) 78%,rgba(255,255,255,.72));
-  --navTint:5.5%;--navBlur:32px;--navSat:1.92;--navBright:1.12;--navSpec:.22;--navSheen:.085;
-  --navShadow:0 24px 52px -18px rgba(0,0,0,.74),0 6px 18px -10px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(255,255,255,.2),inset 0 -12px 22px -18px rgba(0,0,0,.38);
-  --navRim:linear-gradient(135deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.42) 12%,rgba(255,255,255,.07) 30%,rgba(255,255,255,.018) 48%,rgba(255,255,255,.14) 68%,rgba(255,255,255,.48) 88%,rgba(255,255,255,.8) 100%);
-  --navRefract:conic-gradient(from 130deg at 50% 50%,rgba(255,255,255,.56),rgba(255,255,255,.1) 14%,transparent 32%,rgba(255,255,255,.18) 50%,transparent 65%,rgba(255,255,255,.36) 82%,rgba(255,255,255,.56));
-  --navAct:linear-gradient(155deg,rgba(255,255,255,.18),rgba(255,255,255,.035) 52%,rgba(255,255,255,.1));
-  --navActSh:inset 0 1px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(0,0,0,.24),inset 0 0 0 1px rgba(255,255,255,.12),0 8px 18px -10px rgba(0,0,0,.55);
-  --authTint:8%;--authBlur:36px;--authSat:1.84;--authBright:1.1;--authSpec:.3;
-  --authShadow:0 28px 58px -26px rgba(0,0,0,.78),0 10px 24px -14px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -16px 28px -24px rgba(0,0,0,.38),inset 0 0 0 1px rgba(255,255,255,.055);
+  --qTint:3%;--qBlur:20px;--qSat:1.42;--qBright:1.045;--qSpec:.14;--qSheen:.045;--qTop:.035;--qBottom:.022;
+  --qShadow:0 28px 58px -26px rgba(0,0,0,.78),0 10px 24px -14px rgba(0,0,0,.38),inset 0 1.5px 0 rgba(255,255,255,.56),inset 0 -1.5px 0 rgba(255,255,255,.22),inset 2px 0 2px rgba(255,255,255,.16),inset -2px 0 2px rgba(255,255,255,.12),inset 0 -18px 30px -24px rgba(0,0,0,.46),0 0 0 1px rgba(255,255,255,.045);
+  --qRim:linear-gradient(135deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.7) 6%,rgba(255,255,255,.18) 17%,rgba(255,255,255,.04) 32%,rgba(255,255,255,.02) 46%,rgba(255,255,255,.16) 62%,rgba(255,255,255,.48) 79%,rgba(255,255,255,.88) 94%,rgba(255,255,255,.98) 100%);
+  --qRefract:conic-gradient(from 130deg at 50% 50%,rgba(255,255,255,.9),rgba(255,255,255,.2) 7%,transparent 25%,rgba(255,255,255,.12) 45%,transparent 60%,rgba(255,255,255,.35) 80%,rgba(255,255,255,.9));
+  --navTint:2.6%;--navBlur:22px;--navSat:1.44;--navBright:1.05;--navSpec:.12;--navSheen:.045;
+  --navShadow:0 24px 52px -18px rgba(0,0,0,.74),0 6px 18px -10px rgba(0,0,0,.38),inset 0 1.5px 0 rgba(255,255,255,.56),inset 0 -1.5px 0 rgba(255,255,255,.22),inset 2px 0 2px rgba(255,255,255,.12),inset -2px 0 2px rgba(255,255,255,.1),inset 0 -12px 22px -18px rgba(0,0,0,.42);
+  --navRim:linear-gradient(135deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.62) 8%,rgba(255,255,255,.14) 20%,rgba(255,255,255,.035) 36%,rgba(255,255,255,.02) 50%,rgba(255,255,255,.16) 68%,rgba(255,255,255,.5) 84%,rgba(255,255,255,.92) 100%);
+  --navRefract:conic-gradient(from 130deg at 50% 50%,rgba(255,255,255,.78),rgba(255,255,255,.14) 9%,transparent 28%,rgba(255,255,255,.1) 48%,transparent 63%,rgba(255,255,255,.3) 82%,rgba(255,255,255,.78));
+  --navAct:linear-gradient(155deg,rgba(255,255,255,.15),rgba(255,255,255,.025) 52%,rgba(255,255,255,.075));
+  --navActSh:inset 0 1.5px 0 rgba(255,255,255,.56),inset 0 -1.5px 0 rgba(0,0,0,.26),inset 0 0 0 1px rgba(255,255,255,.13),0 8px 18px -10px rgba(0,0,0,.55);
+  --authTint:4%;--authBlur:30px;--authSat:1.48;--authBright:1.05;--authSpec:.16;
+  --authShadow:0 28px 58px -26px rgba(0,0,0,.78),0 10px 24px -14px rgba(0,0,0,.4),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1.5px 0 rgba(255,255,255,.2),inset 0 -16px 28px -24px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.045);
 }
 html[data-m=light]{
-  --qTint:12%;--qBlur:32px;--qSat:1.68;--qBright:1.055;--qSpec:.42;--qSheen:.1;--qTop:.09;--qBottom:.03;
-  --qShadow:0 26px 52px -26px rgba(90,60,20,.42),0 8px 20px -14px rgba(90,60,20,.22),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.36),inset 0 -16px 26px -24px rgba(90,60,20,.2),inset 0 0 0 1px rgba(255,255,255,.2);
-  --qRim:linear-gradient(135deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.55) 11%,rgba(255,255,255,.1) 27%,rgba(255,255,255,.03) 46%,rgba(255,255,255,.22) 64%,rgba(255,255,255,.7) 85%,rgba(255,255,255,.98) 100%);
-  --qRefract:conic-gradient(from 132deg at 50% 50%,rgba(255,255,255,.9),rgba(255,255,255,.2) 12%,transparent 28%,rgba(255,255,255,.28) 47%,transparent 62%,rgba(255,255,255,.58) 78%,rgba(255,255,255,.9));
-  --navTint:10%;--navBlur:30px;--navSat:1.72;--navBright:1.055;--navSpec:.4;--navSheen:.1;
-  --navShadow:0 24px 50px -20px rgba(90,60,20,.42),0 6px 16px -10px rgba(90,60,20,.22),inset 0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(255,255,255,.34),inset 0 -12px 22px -18px rgba(90,60,20,.2);
-  --navRim:linear-gradient(135deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.58) 12%,rgba(255,255,255,.12) 30%,rgba(255,255,255,.035) 48%,rgba(255,255,255,.24) 68%,rgba(255,255,255,.72) 88%,rgba(255,255,255,.98) 100%);
-  --navRefract:conic-gradient(from 130deg at 50% 50%,rgba(255,255,255,.82),rgba(255,255,255,.18) 14%,transparent 32%,rgba(255,255,255,.28) 50%,transparent 65%,rgba(255,255,255,.58) 82%,rgba(255,255,255,.82));
-  --navAct:linear-gradient(155deg,rgba(255,255,255,.6),rgba(255,255,255,.24) 52%,rgba(255,255,255,.42));
-  --navActSh:0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(90,60,20,.12),inset 0 0 0 1px rgba(255,255,255,.38),0 6px 14px -10px rgba(90,60,20,.26);
-  --authTint:16%;--authBlur:34px;--authSat:1.68;--authBright:1.055;--authSpec:.44;
-  --authShadow:0 26px 52px -26px rgba(90,60,20,.42),0 8px 20px -14px rgba(90,60,20,.23),inset 0 1px 0 rgba(255,255,255,.9),inset 0 -16px 26px -24px rgba(90,60,20,.2),inset 0 0 0 1px rgba(255,255,255,.2);
+  --qTint:5%;--qBlur:18px;--qSat:1.32;--qBright:1.025;--qSpec:.24;--qSheen:.06;--qTop:.045;--qBottom:.025;
+  --qShadow:0 26px 52px -26px rgba(90,60,20,.38),0 8px 20px -14px rgba(90,60,20,.2),inset 0 1.5px 0 rgba(255,255,255,.96),inset 0 -1.5px 0 rgba(255,255,255,.44),inset 2px 0 2px rgba(255,255,255,.5),inset -2px 0 2px rgba(255,255,255,.35),inset 0 -16px 26px -24px rgba(90,60,20,.18),0 0 0 1px rgba(255,255,255,.22);
+  --qRim:linear-gradient(135deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.62) 7%,rgba(255,255,255,.14) 19%,rgba(255,255,255,.035) 34%,rgba(255,255,255,.02) 48%,rgba(255,255,255,.2) 64%,rgba(255,255,255,.55) 82%,rgba(255,255,255,.95) 95%,rgba(255,255,255,.99) 100%);
+  --qRefract:conic-gradient(from 130deg at 50% 50%,rgba(255,255,255,.95),rgba(255,255,255,.22) 8%,transparent 26%,rgba(255,255,255,.14) 46%,transparent 62%,rgba(255,255,255,.4) 80%,rgba(255,255,255,.95));
+  --navTint:4.5%;--navBlur:20px;--navSat:1.34;--navBright:1.03;--navSpec:.2;--navSheen:.055;
+  --navShadow:0 24px 50px -20px rgba(90,60,20,.4),0 6px 16px -10px rgba(90,60,20,.2),inset 0 1.5px 0 rgba(255,255,255,.94),inset 0 -1.5px 0 rgba(255,255,255,.42),inset 2px 0 2px rgba(255,255,255,.4),inset -2px 0 2px rgba(255,255,255,.28),inset 0 -12px 22px -18px rgba(90,60,20,.18);
+  --navRim:linear-gradient(135deg,rgba(255,255,255,.99) 0%,rgba(255,255,255,.66) 8%,rgba(255,255,255,.16) 21%,rgba(255,255,255,.04) 37%,rgba(255,255,255,.02) 51%,rgba(255,255,255,.22) 67%,rgba(255,255,255,.58) 84%,rgba(255,255,255,.96) 100%);
+  --navRefract:conic-gradient(from 130deg at 50% 50%,rgba(255,255,255,.88),rgba(255,255,255,.18) 10%,transparent 28%,rgba(255,255,255,.12) 48%,transparent 64%,rgba(255,255,255,.36) 82%,rgba(255,255,255,.88));
+  --navAct:linear-gradient(155deg,rgba(255,255,255,.46),rgba(255,255,255,.16) 52%,rgba(255,255,255,.34));
+  --navActSh:0 1px 0 rgba(255,255,255,.86),inset 0 -1px 0 rgba(90,60,20,.12),inset 0 0 0 1px rgba(255,255,255,.42),0 6px 14px -10px rgba(90,60,20,.24);
+  --authTint:9%;--authBlur:28px;--authSat:1.36;--authBright:1.03;--authSpec:.26;
+  --authShadow:0 26px 52px -26px rgba(90,60,20,.38),0 8px 20px -14px rgba(90,60,20,.22),inset 0 1.5px 0 rgba(255,255,255,.94),inset 0 -1.5px 0 rgba(255,255,255,.42),inset 0 -16px 26px -24px rgba(90,60,20,.18),0 0 0 1px rgba(255,255,255,.22);
 }
-html[data-m=dark][data-theme][data-glass="1"]{--qTint:6.5%;--qBlur:36px;--qSat:1.88;--qBright:1.11;--qSpec:.27;--qSheen:.085;--qTop:.072;--qBottom:.036}
-html[data-m=dark][data-theme][data-glass="2"]{--qTint:5%;--qBlur:38px;--qSat:1.92;--qBright:1.12;--qSpec:.28;--qSheen:.09;--qTop:.075;--qBottom:.035}
-html[data-m=dark][data-theme][data-glass="3"]{--qTint:3.5%;--qBlur:40px;--qSat:1.96;--qBright:1.13;--qSpec:.29;--qSheen:.095;--qTop:.078;--qBottom:.034}
-html[data-m=dark][data-theme][data-glass="4"]{--qTint:2%;--qBlur:42px;--qSat:2;--qBright:1.14;--qSpec:.3;--qSheen:.1;--qTop:.08;--qBottom:.033}
-html[data-m=dark][data-theme][data-glass="5"]{--qTint:1%;--qBlur:44px;--qSat:2.04;--qBright:1.15;--qSpec:.31;--qSheen:.105;--qTop:.082;--qBottom:.032}
-html[data-m=light][data-theme][data-glass="1"]{--qTint:11%;--qBlur:34px;--qSat:1.64;--qBright:1.05;--qSpec:.43;--qSheen:.102;--qTop:.092;--qBottom:.031}
-html[data-m=light][data-theme][data-glass="2"]{--qTint:8.5%;--qBlur:36px;--qSat:1.68;--qBright:1.055;--qSpec:.44;--qSheen:.105;--qTop:.095;--qBottom:.03}
-html[data-m=light][data-theme][data-glass="3"]{--qTint:6%;--qBlur:38px;--qSat:1.72;--qBright:1.06;--qSpec:.45;--qSheen:.108;--qTop:.098;--qBottom:.029}
-html[data-m=light][data-theme][data-glass="4"]{--qTint:3.5%;--qBlur:40px;--qSat:1.76;--qBright:1.065;--qSpec:.46;--qSheen:.11;--qTop:.1;--qBottom:.028}
-html[data-m=light][data-theme][data-glass="5"]{--qTint:1%;--qBlur:42px;--qSat:1.8;--qBright:1.07;--qSpec:.47;--qSheen:.112;--qTop:.102;--qBottom:.027}
+html[data-m=dark][data-theme][data-glass="1"]{--qTint:2.3%;--qBlur:22px;--qSat:1.44;--qBright:1.05;--qSpec:.15;--qSheen:.05;--qTop:.04;--qBottom:.021}
+html[data-m=dark][data-theme][data-glass="2"]{--qTint:1.75%;--qBlur:24px;--qSat:1.47;--qBright:1.055;--qSpec:.16;--qSheen:.052;--qTop:.042;--qBottom:.02}
+html[data-m=dark][data-theme][data-glass="3"]{--qTint:1.25%;--qBlur:26px;--qSat:1.5;--qBright:1.06;--qSpec:.17;--qSheen:.054;--qTop:.044;--qBottom:.019}
+html[data-m=dark][data-theme][data-glass="4"]{--qTint:.8%;--qBlur:28px;--qSat:1.54;--qBright:1.065;--qSpec:.18;--qSheen:.056;--qTop:.046;--qBottom:.018}
+html[data-m=dark][data-theme][data-glass="5"]{--qTint:.4%;--qBlur:30px;--qSat:1.58;--qBright:1.07;--qSpec:.19;--qSheen:.058;--qTop:.048;--qBottom:.017}
+html[data-m=light][data-theme][data-glass="1"]{--qTint:4%;--qBlur:20px;--qSat:1.34;--qBright:1.03;--qSpec:.25;--qSheen:.063;--qTop:.047;--qBottom:.024}
+html[data-m=light][data-theme][data-glass="2"]{--qTint:3%;--qBlur:22px;--qSat:1.37;--qBright:1.033;--qSpec:.26;--qSheen:.066;--qTop:.05;--qBottom:.023}
+html[data-m=light][data-theme][data-glass="3"]{--qTint:2%;--qBlur:24px;--qSat:1.4;--qBright:1.036;--qSpec:.27;--qSheen:.069;--qTop:.053;--qBottom:.022}
+html[data-m=light][data-theme][data-glass="4"]{--qTint:1.2%;--qBlur:26px;--qSat:1.43;--qBright:1.04;--qSpec:.28;--qSheen:.072;--qTop:.056;--qBottom:.021}
+html[data-m=light][data-theme][data-glass="5"]{--qTint:.5%;--qBlur:28px;--qSat:1.46;--qBright:1.043;--qSpec:.29;--qSheen:.075;--qTop:.059;--qBottom:.02}
 html[data-m][data-theme] #v section.quote.rz{
   position:relative;isolation:isolate;overflow:hidden;
   background-color:color-mix(in srgb,var(--p1) var(--qTint),transparent);
-  background-image:radial-gradient(100% 135% at 10% -34%,rgba(255,255,255,var(--qSpec)),transparent 45%),radial-gradient(88% 115% at 104% 116%,color-mix(in srgb,var(--tl) 15%,transparent),transparent 65%),linear-gradient(116deg,transparent 22%,rgba(255,255,255,var(--qSheen)) 37%,rgba(255,255,255,.012) 46%,transparent 60%),linear-gradient(180deg,rgba(255,255,255,var(--qTop)),transparent 34%,rgba(0,0,0,var(--qBottom)));
-  -webkit-backdrop-filter:blur(var(--qBlur)) saturate(var(--qSat)) brightness(var(--qBright)) contrast(1.04);
-  backdrop-filter:blur(var(--qBlur)) saturate(var(--qSat)) brightness(var(--qBright)) contrast(1.04);
-  border:0;box-shadow:var(--qShadow);
+  background-image:radial-gradient(90% 110% at 8% -22%,rgba(255,255,255,var(--qSpec)),transparent 34%),radial-gradient(70% 95% at 102% 118%,color-mix(in srgb,var(--tl) 5%,transparent),transparent 58%),linear-gradient(118deg,transparent 20%,rgba(255,255,255,var(--qSheen)) 36%,rgba(255,255,255,.012) 45%,transparent 58%),linear-gradient(180deg,rgba(255,255,255,var(--qTop)),transparent 26%,transparent 72%,rgba(0,0,0,var(--qBottom)));
+  -webkit-backdrop-filter:blur(var(--qBlur)) saturate(var(--qSat)) brightness(var(--qBright)) contrast(1.02);
+  backdrop-filter:blur(var(--qBlur)) saturate(var(--qSat)) brightness(var(--qBright)) contrast(1.02);
+  border:0;box-shadow:var(--qShadow);transition:background-color .55s var(--ease-out),box-shadow .55s var(--ease-out)
 }
-html[data-m] #v section.quote.rz::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.2px;background:var(--qRim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.96;pointer-events:none;z-index:4}
-html[data-m] #v section.quote.rz::after{content:"";position:absolute;inset:2.4px;border-radius:calc(22px - 2.4px);padding:1px;background:var(--qRefract);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.95;filter:blur(.25px);pointer-events:none;z-index:3}
-html[data-m=dark] #v .quote.rz>p{text-shadow:0 1px 16px rgba(0,0,0,.42)}
+html[data-m] #v section.quote.rz::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;background:var(--qRim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.98;pointer-events:none;z-index:4;animation:glassRim 7s ease-in-out infinite alternate}
+html[data-m] #v section.quote.rz::after{content:"";position:absolute;inset:3px;border-radius:calc(22px - 3px);padding:1.4px;background:var(--qRefract);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.95;filter:blur(.25px);pointer-events:none;z-index:3}
+html[data-m=dark] #v .quote.rz>p{text-shadow:0 1px 16px rgba(0,0,0,.44)}
 #app #nv.nav.rz{
   isolation:isolate;overflow:hidden;
   background-color:color-mix(in srgb,var(--p1) var(--navTint),transparent);
-  background-image:radial-gradient(105% 135% at 12% -40%,rgba(255,255,255,var(--navSpec)),transparent 52%),radial-gradient(85% 120% at 98% 130%,color-mix(in srgb,var(--tl) 15%,transparent),transparent 63%),linear-gradient(114deg,transparent 24%,rgba(255,255,255,var(--navSheen)) 39%,rgba(255,255,255,.015) 48%,transparent 62%),linear-gradient(180deg,rgba(255,255,255,.07),transparent 38%,rgba(0,0,0,.045));
-  -webkit-backdrop-filter:blur(var(--navBlur)) saturate(var(--navSat)) brightness(var(--navBright)) contrast(1.04);
-  backdrop-filter:blur(var(--navBlur)) saturate(var(--navSat)) brightness(var(--navBright)) contrast(1.04);
-  border:0;box-shadow:var(--navShadow);
+  background-image:radial-gradient(95% 120% at 10% -30%,rgba(255,255,255,var(--navSpec)),transparent 38%),radial-gradient(75% 100% at 100% 128%,color-mix(in srgb,var(--tl) 5%,transparent),transparent 60%),linear-gradient(116deg,transparent 22%,rgba(255,255,255,var(--navSheen)) 38%,rgba(255,255,255,.012) 47%,transparent 60%),linear-gradient(180deg,rgba(255,255,255,.035),transparent 30%,transparent 74%,rgba(0,0,0,.045));
+  -webkit-backdrop-filter:blur(var(--navBlur)) saturate(var(--navSat)) brightness(var(--navBright)) contrast(1.02);
+  backdrop-filter:blur(var(--navBlur)) saturate(var(--navSat)) brightness(var(--navBright)) contrast(1.02);
+  border:0;box-shadow:var(--navShadow);transition:background-color .55s var(--ease-out),box-shadow .55s var(--ease-out)
 }
-#app #nv.nav.rz::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--navRim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.96;pointer-events:none;z-index:4}
-#app #nv.nav.rz::after{content:"";position:absolute;inset:2.4px;border-radius:calc(24px - 2.4px);padding:1px;background:var(--navRefract);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.95;filter:blur(.25px);pointer-events:none;z-index:3}
-#app #nv.nav.rz>button{position:relative;z-index:2;color:var(--ink);opacity:.74}
+#app #nv.nav.rz::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;background:var(--navRim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.98;pointer-events:none;z-index:4;animation:glassRim 7s ease-in-out -2.5s infinite alternate}
+#app #nv.nav.rz::after{content:"";position:absolute;inset:3px;border-radius:calc(24px - 3px);padding:1.4px;background:var(--navRefract);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.95;filter:blur(.25px);pointer-events:none;z-index:3}
+#app #nv.nav.rz>button{position:relative;z-index:2;color:var(--ink);opacity:.76}
 #app #nv.nav.rz>button.on{color:var(--ink);opacity:1;background:var(--navAct);box-shadow:var(--navActSh)}
+html[data-m] .glassGlint{position:absolute;inset:0;display:block;pointer-events:none;z-index:1;background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.07) 42%,rgba(255,255,255,.32) 49%,rgba(255,255,255,.07) 56%,transparent 64%) 150% 0/240% 100% no-repeat;mix-blend-mode:screen;opacity:0;animation:glassSweep 9s cubic-bezier(.4,.08,.56,.92) infinite;will-change:background-position}
+#app #nv.nav.rz>.glassGlint{background-size:300% 100%;animation-duration:11s;animation-delay:-3.5s}
+html[data-m=light] .glassGlint{background-image:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.12) 42%,rgba(255,255,255,.5) 49%,rgba(255,255,255,.12) 56%,transparent 64%)}
 html[data-m][data-theme] #v .pan.authcard.rz{
   position:relative;isolation:isolate;overflow:hidden;
   background-color:color-mix(in srgb,var(--p1) var(--authTint),transparent);
-  background-image:radial-gradient(110% 140% at 10% -34%,rgba(255,255,255,var(--authSpec)),transparent 46%),radial-gradient(88% 115% at 104% 116%,color-mix(in srgb,var(--tl) 14%,transparent),transparent 65%),linear-gradient(116deg,transparent 22%,rgba(255,255,255,var(--qSheen)) 37%,rgba(255,255,255,.012) 46%,transparent 60%),linear-gradient(180deg,rgba(255,255,255,var(--qTop)),transparent 34%,rgba(0,0,0,var(--qBottom)));
-  -webkit-backdrop-filter:blur(var(--authBlur)) saturate(var(--authSat)) brightness(var(--authBright)) contrast(1.04);
-  backdrop-filter:blur(var(--authBlur)) saturate(var(--authSat)) brightness(var(--authBright)) contrast(1.04);
-  border:0;box-shadow:var(--authShadow);
+  background-image:radial-gradient(100% 130% at 8% -25%,rgba(255,255,255,var(--authSpec)),transparent 38%),radial-gradient(75% 100% at 102% 118%,color-mix(in srgb,var(--tl) 5%,transparent),transparent 60%),linear-gradient(118deg,transparent 20%,rgba(255,255,255,var(--qSheen)) 36%,rgba(255,255,255,.012) 45%,transparent 58%),linear-gradient(180deg,rgba(255,255,255,var(--qTop)),transparent 26%,transparent 72%,rgba(0,0,0,var(--qBottom)));
+  -webkit-backdrop-filter:blur(var(--authBlur)) saturate(var(--authSat)) brightness(var(--authBright)) contrast(1.02);
+  backdrop-filter:blur(var(--authBlur)) saturate(var(--authSat)) brightness(var(--authBright)) contrast(1.02);
+  border:0;box-shadow:var(--authShadow);transition:background-color .55s var(--ease-out),box-shadow .55s var(--ease-out)
 }
 html[data-m] #v .pan.authcard.rz>*{position:relative;z-index:2}
 html[data-m] #v .pan.authcard.rz::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:var(--qRim);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.92;pointer-events:none;z-index:4}
@@ -435,6 +438,8 @@ button,.btn,.ck,.nav button,.sun,.cd,.wd button,.rowAct,.rToggle{transition:tran
 ::view-transition-new(root){animation:vtIn .3s var(--ease-out) both}
 @keyframes vtOut{to{opacity:.62}}
 @keyframes vtIn{from{opacity:0;transform:translateY(5px) scale(.996)}}
+@keyframes glassSweep{0%,14%{background-position:150% 0;opacity:0}20%{opacity:.5}34%{opacity:.78}48%{opacity:.42}56%,100%{background-position:-65% 0;opacity:0}}
+@keyframes glassRim{from{opacity:.88;filter:brightness(.94)}to{opacity:1;filter:brightness(1.14)}}
 @media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -531,7 +536,7 @@ button,.btn,.ck,.nav button,.sun,.cd,.wd button,.rowAct,.rToggle{transition:tran
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0');
 const iso=d=>{d=new Date(d);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
 const addD=(d,n)=>{d=new Date(d);d.setDate(d.getDate()+n);return d};
-const T=new Date(),TD=iso(T),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let T=new Date(),TD=iso(T);const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o),dow=k=>new Date(k+'T12:00').getDay();
 const IC={today:'<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.3 2.5 2.5 4.5-5"/>',rt:'<path d="m17 3 3 3-3 3M20 6H8a4 4 0 0 0-4 4M7 21l-3-3 3-3M4 18h12a4 4 0 0 0 4-4"/>',q:'<path d="M13 3 5 14h6l-1 7 8-11h-6z"/>',g:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/>',r:'<path d="M5 20v-8M12 20V4M19 20v-5"/>'};
 const TABS=[['today','Today','today'],['rt','Routine','rt'],['q','Quick','q'],['g','Goals','g'],['r','Review','r']];
@@ -549,6 +554,21 @@ let S;try{S=JSON.parse(localStorage.getItem('keel.v2'))}catch(e){}if(!S||S.v!==1
 let cloud=null,cloudUser=null,cloudLoading=false,cloudApplying=false,syncTimer=null,syncing=false,syncAgain=false,backendChecked=false,authTimer=null,deferredInstall=null;
 const save=()=>{try{localStorage.setItem('keel.v2',JSON.stringify(S))}catch(e){}if(cloud&&cloudUser&&!cloudApplying)queueCloudSync()};
 const V={tab:'today',gt:'s',mo:0,sel:TD,ro:{}};
+let dayTimer=null;
+function syncDay(refresh=true){
+  const n=new Date(),k=iso(n);T=n;
+  if(k===TD)return false;
+  const old=TD;TD=k;
+  if(!V.sel||V.sel===old)V.sel=k;
+  V.mo=0;V.pop=null;V.enter=null;V.an=1;V.scrollReset=1;
+  if(refresh&&S.user)render();
+  return true;
+}
+function armDayRollover(){
+  clearTimeout(dayTimer);
+  const n=new Date(),nx=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,0,60);
+  dayTimer=setTimeout(()=>{syncDay();armDayRollover()},Math.max(250,Math.min(2147483000,nx.getTime()-n.getTime())));
+}
 function authDefaults(){return{step:'email',email:'',otp:['','','','','',''],pw:'',pw2:'',busy:false,err:'',info:'',cooldown:0}}
 function localOwner(){try{return localStorage.getItem('keel.owner')||''}catch(e){return ''}}
 function setLocalOwner(id){try{if(id)localStorage.setItem('keel.owner',id);else localStorage.removeItem('keel.owner')}catch(e){}}
@@ -571,7 +591,10 @@ function showToast(html,ttl){clearTimeout(V.nt);$('#toast').innerHTML=html;toast
 ['mouseenter','focusin'].forEach(ev=>$('#toast').addEventListener(ev,toastPause));
 ['mouseleave','focusout'].forEach(ev=>$('#toast').addEventListener(ev,toastResume));
 function remind(r,test){showToast(`<div class="toast rz"><div class="rt"><b>${esc(r.n)}</b><small>${test?'Test reminder':'Scheduled for '+r.tm}</small></div><button class="sun" data-a="sz" data-i="${r.id}" aria-label="Snooze 10 minutes" style="width:auto;min-width:44px;padding:0 14px;font-size:13px">10 min</button><button class="btn" data-a="td" data-i="${r.id}">Done</button><button class="sun" data-a="tx" aria-label="Dismiss">×</button></div>`,0);try{if(perm==='granted')new Notification('Stacked Stone',{body:'Time for '+r.n,tag:r.id})}catch(e){}}
-setInterval(()=>{if(!S.user)return;const n=new Date(),k=iso(n),hm=pad(n.getHours())+':'+pad(n.getMinutes());due(k).forEach(r=>{const f=k+r.id;if(r.nt&&r.t24===hm&&!r.log[k]&&!S.fired[f]){S.fired[f]=1;save();remind(r)}})},15000);
+setInterval(()=>{if(syncDay())return;if(!S.user)return;const n=new Date(),k=iso(n),hm=pad(n.getHours())+':'+pad(n.getMinutes());due(k).forEach(r=>{const f=k+r.id;if(r.nt&&r.t24===hm&&!r.log[k]&&!S.fired[f]){S.fired[f]=1;save();remind(r)}})},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncDay();armDayRollover()}});
+window.addEventListener('focus',()=>syncDay());
+window.addEventListener('pageshow',()=>{syncDay();armDayRollover()});
 const due=k=>S.r.filter(r=>r.wd.includes(dow(k)));
 const strk=r=>{let n=0,d=new Date(T);if(r.wd.includes(d.getDay())&&!r.log[iso(d)])d=addD(d,-1);for(let i=0;i<400&&r.wd.length;i++){const k=iso(d);if(r.wd.includes(d.getDay())){if(r.log[k])n++;else break}d=addD(d,-1)}return n};
 const qToday=()=>S.q.filter(q=>!q.h&&(q.s?q.on===TD:q.d&&q.d<=TD));
@@ -625,7 +648,7 @@ function chk(){const st=ustreak(),b=S.best||0,nw=Object.entries(PAL).filter(([k,
 function perf(n,o=0){const a={rt:0,rd:0,qd:0,qt:0,act:0,pf:0,days:0,bw:[0,0,0,0,0,0,0],bc:[0,0,0,0,0,0,0]},since=S.since||TD;for(let i=0;i<n;i++){const d=addD(T,-i-o),k=iso(d);if(k<since)continue;a.days++;const x=day(k);a.rt+=x.rt;a.rd+=x.rd;a.qd+=x.qd;a.qt+=x.qt;if(x.rd+x.qd)a.act++;if(x.r===1)a.pf++;a.bw[d.getDay()]+=x.r;a.bc[d.getDay()]++}a.rr=a.rt?a.rd/a.rt:0;a.qr=a.qt?a.qd/a.qt:0;a.sc=Math.round(60*a.rr+40*a.qr);return a}
 const cairn=n=>{n=Math.min(n,8);let s='';for(let i=0;i<8;i++){const w=86-i*8,x=(100-w)/2,y=104-i*14;s+=i<n?`<rect x='${x}' y='${y}' width='${w}' height='12' rx='4' fill='${['var(--ink)','var(--tl)','var(--ac)'][i%3]}'/>`:`<rect x='${x}' y='${y}' width='${w}' height='12' rx='4' fill='none' stroke='var(--mut)' stroke-dasharray='3 3' opacity='.5'/>`}return`<svg viewBox='0 0 100 124' width='92' height='114' aria-hidden='true'><ellipse cx='50' cy='118' rx='40' ry='5' style='fill:var(--sd)'/>${s}</svg>`};
 VIEWS.today=()=>{const rt=due(TD),rd=rt.filter(r=>r.log[TD]).length,q=qToday(),qd=q.filter(x=>x.s).length,t=rt.length+q.length,dn=rd+qd,p=t?Math.round(dn/t*100):0,h=T.getHours(),st=ustreak(),nx=nextU(st),w=perf(7).sc,gi=glassInfo(w),ib=S.q.filter(x=>!x.h&&!x.s&&!x.d).length,glTxt=S.set.gl==='off'?'Glass effect off':gi.l?`Level ${gi.l} of 5${gi.next?' · next at '+gi.next:' · max'}`:gi.next?`Starts at score ${gi.next}`:'Ready';
-return`${topbar()}<section class="quote rz"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-6c0-3.5 2-6 5-7l.8 1.5C8.3 7.2 7.5 8.5 7.5 10H10v8zM14 18v-6c0-3.5 2-6 5-7l.8 1.5c-1.5.7-2.3 2-2.3 3.5H20v8z"/></svg><small>Today’s thought</small><p>${QS[S.qi]}</p></section>
+return`${topbar()}<section class="quote rz"><i class="glassGlint" aria-hidden="true"></i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 18v-6c0-3.5 2-6 5-7l.8 1.5C8.3 7.2 7.5 8.5 7.5 10H10v8zM14 18v-6c0-3.5 2-6 5-7l.8 1.5c-1.5.7-2.3 2-2.3 3.5H20v8z"/></svg><small>Today’s thought</small><p>${QS[S.qi]}</p></section>
 <h1>Good ${h<12?'morning':h<17?'afternoon':'evening'}</h1><p class="sub">Build today one stone at a time.</p>
 <section class="hero rz"><div class="hr"><div><div class="big">${p}<sup>%</sup></div><p>${t-dn?t-dn+' left today':'All done today'}</p></div><span class="cairn">${cairn(dn)}</span></div>${track(p)}<div class="tiles"><div class="tile in"><b>${rd}/${rt.length}</b><small>Routine</small></div><div class="tile in"><b>${qd}/${q.length}</b><small>Quick tasks</small></div></div></section>
 ${rt.length?'':`<p class="emptyLine">No routines scheduled today. Add one in Routine or enjoy the rest day.</p>`}${BL.map(b=>{const a=rt.filter(r=>r.b===b);return a.length?`<p class="blk">${b}</p>${pan(a,rrow)}`:''}).join('')}
@@ -713,7 +736,7 @@ function render(){
  sc.innerHTML=S.user?VIEWS[V.tab]():login();
  $('#v').classList.toggle('noNav',navOff);
  $('#nv').style.display=navOff?'none':'';
- $('#nv').innerHTML=TABS.map(([k,l,i])=>`<button data-a="tab" data-t="${k}" class="${k===V.tab?'on':''}"${k===V.tab?' aria-current="page"':''}><svg class="i" viewBox="0 0 24 24">${IC[i]}</svg>${l}</button>`).join('');
+ $('#nv').innerHTML='<i class="glassGlint navGlint" aria-hidden="true"></i>'+TABS.map(([k,l,i])=>`<button data-a="tab" data-t="${k}" class="${k===V.tab?'on':''}"${k===V.tab?' aria-current="page"':''}><svg class="i" viewBox="0 0 24 24">${IC[i]}</svg>${l}</button>`).join('');
  $('#sh').innerHTML=S.user&&V.sh?sheet():'';
  if(V.sh)setTimeout(()=>{if(V.cf){const d=document.querySelector('[data-a="dl"]');if(d){d.focus();return}}const f=$('#f1');if(f){f.focus();if(f.value&&f.select)f.select()}},60);
  else if(V.refocus){V.refocus=0;const o=V.opener;V.opener=null;let t=null;if(o){if(o.ng)t=document.querySelector('[data-a="ng"]');else if(o.k)t=document.querySelector('[data-a="ed"][data-k="'+o.k+'"][data-i="'+o.i+'"]')}if(!t)t=V.tab==='set'?document.querySelector('#v [data-a="back"]'):document.querySelector('#nv button.on')||document.querySelector('[data-a="tab"][data-t="'+V.tab+'"]');if(t)t.focus()}
@@ -724,7 +747,7 @@ function render(){
  if(V.pop){const p=document.querySelector('.ck[data-i="'+V.pop+'"]');if(p){p.classList.add('pop');const r=p.closest('.row');if(r)r.classList.add('just')}document.querySelectorAll('#v .hero .tk i,#v .momentum .tk i').forEach(el=>el.classList.add('grow-fx'))}
  if(V.enter){const E=V.enter;let el=null;if(E.type==='q'){const ed=document.querySelector('#v [data-k="q"][data-i="'+E.id+'"]');el=ed&&ed.closest('.row')}else if(E.type==='r'){const ed=document.querySelector('#v [data-a="ed"][data-k="r"][data-i="'+E.id+'"]');el=ed&&ed.closest('.rBlock')}else if(E.type==='g'){const ed=document.querySelector('#v [data-a="ed"][data-k="g"][data-i="'+E.id+'"]');el=ed&&ed.closest('.gc')}else if(E.type==='ms'){const ed=document.querySelector('#v [data-a="ed"][data-k="g"][data-i="'+E.g+'"]');const gc=ed&&ed.closest('.gc');if(gc){const m=gc.querySelectorAll('.ms');el=m[m.length-1]}}if(el)el.classList.add('fx-in');V.enter=null}
  const sb=sc.style.scrollBehavior;sc.style.scrollBehavior='auto';sc.scrollTop=y;sc.style.scrollBehavior=sb}
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,i=el.dataset.i;V.pop=(a==='rl'||a==='qk')?i:null;if(a==='tab')V.an=1;
+document.addEventListener('click',e=>{syncDay();const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,i=el.dataset.i;V.pop=(a==='rl'||a==='qk')?i:null;if(a==='tab')V.an=1;
 if(a==='tab'){if(el.dataset.t==='set'&&V.tab!=='set')V.prev=V.tab;V.tab=el.dataset.t;V.cf2=0;V.refocus=1;V.opener=null;V.scrollReset=1}
 else if(a==='back'){V.tab=V.prev||'today';V.cf2=0;V.an=1;V.refocus=1;V.opener=null;V.scrollReset=1}
 else if(a==='rl'){const r=S.r.find(x=>x.id===i);r.log[TD]=r.log[TD]?0:1}
@@ -823,7 +846,7 @@ document.addEventListener('paste',e=>{
 });
 document.addEventListener('change',e=>{if(e.target.type==='time'){const r=S.r.find(x=>x.id===e.target.dataset.i);if(r&&e.target.value){r.t24=e.target.value;r.tm=tmf(r.t24);save();render()}}});
 try{const t=new URLSearchParams(location.search).get('tab');if(t==='set'){V.prev='today';V.tab='set'}else if(['today','rt','q','g','r'].includes(t))V.tab=t}catch(e){}
-applyTheme();render();
+applyTheme();render();armDayRollover();
 initBackend();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}
 async function initBackend(){
