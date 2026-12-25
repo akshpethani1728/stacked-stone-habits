@@ -7,8 +7,7 @@ Repository: https://github.com/akshpethani1728/stacked-stone-habits
 ## Current status
 
 - The app is deployed at https://stacked-stone-habits.vercel.app with cloud sync, account deletion, and an installable offline PWA shell.
-- The primary auth flow is link-first: enter email, click the verification button in the email, create a password, and continue. Returning users can sign in with their password or request a new link.
-- An optional 6-digit code fallback remains available if the Supabase email template also includes `{{ .Token }}`.
+- The primary auth flow is link-only: enter email, click the verification button in the email, create a password, and continue. Returning users can sign in with their password or request a new link.
 - Supabase's built-in email sender only delivers to organization team members and is capped at 2 emails per hour. Custom SMTP is required before friends or the public can sign in by email.
 - The app runs in local preview mode without Supabase. When Supabase env vars are configured, it switches to email verification and cloud sync automatically.
 
@@ -55,14 +54,13 @@ Repository: https://github.com/akshpethani1728/stacked-stone-habits
    - `service_role` secret key -> `SUPABASE_SERVICE_ROLE_KEY`
 4. Configure email authentication in Supabase **Authentication > Providers > Email**:
    - Enable the Email provider and keep **Confirm email** enabled.
-   - Link/OTP expiry: 3600 seconds or longer is recommended. If you keep the optional code fallback, OTP length must be 6 digits.
+   - Link/OTP expiry: 600 seconds or longer is recommended.
    - Password minimum length: 8 characters.
    - The app flow is: enter email -> click the verification button in the email -> create password -> continue. Returning users can sign in with email + password or request another link.
 5. Configure email delivery and templates:
    - Supabase's built-in email sender only delivers to organization team addresses and is limited to 2 emails per hour, so it cannot email friends or the public. Add a custom SMTP provider under **Authentication > Emails > SMTP Settings** (for example Brevo, Resend with a verified domain, SendGrid, or Gmail with an app password).
    - After custom SMTP is enabled, raise **Authentication > Rate Limits > Emails per hour** to a suitable value (for example 30 or more).
-   - Keep the email templates link-based using `{{ .ConfirmationURL }}` with a clear clickable button. The app handles the redirect and sends new accounts to password setup; returning accounts are signed in directly.
-   - Optional: include `{{ .Token }}` in the template if you want the "Have a 6-digit code instead?" fallback to work. The primary UI does not require a code.
+   - Keep both the Magic Link and Confirm Signup email templates link-based using `{{ .ConfirmationURL }}` with a clear clickable button. Do not include `{{ .Token }}`; the app is link-only. The app handles the redirect and sends new accounts to password setup; returning accounts are signed in directly.
 6. In Supabase **Authentication > URL Configuration**:
    - Set **Site URL** to your deployed URL, for example `https://stacked-stone-habits.vercel.app`.
    - Add redirect URLs for `https://stacked-stone-habits.vercel.app/**` and, for local development, `http://localhost:3000/**`.
